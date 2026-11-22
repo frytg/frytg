@@ -1,13 +1,18 @@
 [settings]
-# monorepo_root = true
 minimum_release_age = "3d" # override the default 24h delay
 lockfile = true
 
 [tools]
-# Node for root aube/oxc (just lint / just format / just install).
-node = "26"
+# runtime for the Astro build and .scripts/*.ts
+node = "26.13.1"
+# package manager and bin runner
 bun = "1.4.4"
-# Package manager — https://aube.jdx.dev
-aube = "2.10.0"
+just = "1.59.0"
+sops = "3.13.3"
 # S3 sync to Bunny Storage (`just deploy`)
 rclone = "1.76.0"
+# git hooks: https://hk.jdx.dev
+hk = "2.13.0"
+pkl = "0.33.1"
+# secret scan in the pre-commit hook
+gitleaks = "8.30.1"

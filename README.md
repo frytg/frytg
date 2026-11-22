@@ -44,3 +44,5 @@ Learn more on [frytg.digital](https://www.frytg.digital/) and find me on several
 I'm also the man behind some other websites, helping them scale and deliver pages with the best-possible performance to millions of users.
 
 ![Profile Details](https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=frytg&theme=github_dark)
+
+**Visibility:** Public repository. It also holds the source of [frytg.digital](https://www.frytg.digital/); site docs live in `WEB.md`.

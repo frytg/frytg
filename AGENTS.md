@@ -1,20 +1,23 @@
 # AGENTS.md
 
-Personal site for [frytg.digital](https://www.frytg.digital/) — Astro static site, Tailwind CSS v4, mise + aube.
+Personal site for [frytg.digital](https://www.frytg.digital/) — Astro static site, Tailwind CSS v4. Runtime is Node; bun
+is the package manager and bin runner; tools are pinned in `mise.toml`.
 
 ## Dev environment
 
 Task runner: [just](https://github.com/casey/just). All project commands live in the root `justfile` — run `just` to list them.
 
-- Install toolchain + deps: `just install` (mise + aube)
+- Install toolchain + deps: `just install` (mise + bun), then `just hooks-install` once per clone
 - ATProto cover prep needs `magick` from `brew install imagemagick` (not mise — see `WEB.md`)
 - Run locally: `just dev` (Astro server)
 - Production build: `just build`
-- Lint: `just lint`
+- Checks: `just lint`, `just format-check`, `just typecheck`, `just test` (all four: `just pre-push`)
 
 ## Project layout
 
-- `justfile` — task runner recipes (build, dev, lint, deploy)
+- `justfile` — task runner recipes (build, dev, lint, deploy); `just/encryption.just` holds the sops key recipes
+- `hk.pkl` — git hooks (pre-commit format/lint/secret scan, commit-msg, pre-push)
+- `.tangled/workflows/` — CI (`lint.yml`, `test.yml`) and the GitHub mirror
 - `content/` — Markdown pages and blog posts
 - `src/` — Astro layouts, pages, collections, and image pipeline
 - `assets/css/` — Tailwind theme and styles (`main.css` is the source of truth for tokens)
@@ -34,6 +37,6 @@ Read [DESIGN.md](https://tangled.org/frytg.digital/dotfiles/blob/main/DESIGN.md)
 
 ## Code style
 
-- Format with Biome/Prettier conventions already in the repo
+- Lint with oxlint (`.oxlintrc.json`), format with oxfmt (`.oxfmtrc.json`)
 - Keep changes scoped; this is a small static site, not a component library
 - Do not commit secrets (`.env.sops.yaml`, decrypted env files)

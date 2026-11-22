@@ -8,17 +8,22 @@ yarn-error.log*
 # Dependency directories
 node_modules/
 
-# dotenv environment variables file
-.env
+# secrets: plaintext env files and keys stay local, sops-encrypted files are tracked
+.env*
+!.env.sops.*
+!.env.*.sops.*
+keys/*
 
 # build output
 public/**
 temp/**
 **/dist/**
-.DS_Store
 .astro/
 .cache/
 todo.md
+
+# agent scratch space and local output
+.local/
 
 .DS_Store
 

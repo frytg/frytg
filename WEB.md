@@ -2,7 +2,7 @@
 
 ## Local Setup
 
-Install [mise](https://mise.jdx.dev/) and [aube](https://aube.jdx.dev) (via mise).
+Install [mise](https://mise.jdx.dev/). It provisions Node, bun, just, and the other pinned tools from `mise.toml`.
 
 ```sh
 brew install mise
@@ -11,13 +11,14 @@ eval "$(mise activate zsh)"  # or your shell
 
 ### Install Dependencies
 
-Provision the pinned toolchain and install packages:
+Provision the pinned toolchain, install packages, and register the git hooks:
 
 ```sh
 just install
+just hooks-install
 ```
 
-That runs `mise install` then `aube install`. You can also run those directly.
+`just install` runs `mise install` then `bun install`. The hooks (`hk.pkl`) format and lint staged files, scan them for secrets, check the commit message, and run `just pre-push` before a push.
 
 ### ImageMagick (ATProto covers)
 

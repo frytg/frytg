@@ -11,13 +11,13 @@
 		"**/*.sops.*"
 	],
 	"categories": {
-		"correctness": "warn",
+		"correctness": "error",
 		"nursery": "off",
 		"pedantic": "off",
 		"perf": "off",
 		"restriction": "off",
 		"style": "off",
-		"suspicious": "warn"
+		"suspicious": "error"
 	},
 	"rules": {
 		"import/no-nodejs-modules": "off",
@@ -32,8 +32,7 @@
 	},
 	"plugins": ["oxc", "typescript", "unicorn", "import", "react", "vue"],
 	"globals": {
-		"cast": "readonly",
-		"Bun": "readonly"
+		"cast": "readonly"
 	},
 	"settings": {
 		"react": {

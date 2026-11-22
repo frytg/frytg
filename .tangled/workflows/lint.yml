@@ -1,0 +1,49 @@
+# Spindle docs: https://tangled.org/docs/spindles/
+# Run just lint and just format-check on pushes to main and on pull requests to main.
+# Tools come from mise.toml in locked mode; no secrets needed. Assign a spindle under repo Settings → Pipelines.
+# alpine because mise installs generic Linux (musl) binaries that do not start on NixOS.
+
+when:
+  - event: ['push', 'manual']
+    branch: ['main']
+  - event: ['pull_request']
+    branch: ['main']
+
+engine: microvm
+image: alpine
+
+clone:
+  depth: 1
+
+environment:
+  MISE_VERSION: 'v2026.11.10'
+  MISE_SHA256: 'ae1f7752483862f46f6eb0ffa58d3bdec8d5af8da78d98b0df477466747cba2b'
+  MISE_LOCKED: '1'
+  MISE_DISABLE_TOOLS: 'sops,rclone,hk,pkl,gitleaks'
+  MISE_TRUSTED_CONFIG_PATHS: '/workspace/repo'
+
+steps:
+  - name: 'Install mise'
+    command: |
+      set -euo pipefail
+      apk add --no-cache bash curl libgcc libstdc++
+      mkdir -p "$HOME/.local/bin"
+      curl -fsSL -o "$HOME/.local/bin/mise" "https://github.com/jdx/mise/releases/download/${MISE_VERSION}/mise-${MISE_VERSION}-linux-x64-musl"
+      echo "${MISE_SHA256}  $HOME/.local/bin/mise" | sha256sum -c -
+      chmod +x "$HOME/.local/bin/mise"
+  - name: 'Install dependencies'
+    command: |
+      set -euo pipefail
+      export PATH="$HOME/.local/bin:$PATH"
+      mise install
+      mise exec -- bun install --frozen-lockfile
+  - name: 'Lint'
+    command: |
+      set -euo pipefail
+      export PATH="$HOME/.local/bin:$PATH"
+      mise exec -- just lint
+  - name: 'Format check'
+    command: |
+      set -euo pipefail
+      export PATH="$HOME/.local/bin:$PATH"
+      mise exec -- just format-check
