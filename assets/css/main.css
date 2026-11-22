@@ -211,6 +211,24 @@
 		@apply text-sm leading-relaxed;
 	}
 
+	/* added by assets/js/main.js; matches the pre box so the copy button pins to its corner */
+	.code-block {
+		@apply relative w-full max-w-3xl mx-auto;
+
+		pre {
+			/* keep short lines clear of the copy button */
+			@apply pr-20;
+		}
+	}
+
+	.code-copy {
+		@apply absolute top-2 right-2;
+		@apply px-2 py-1 text-xs font-medium lowercase cursor-pointer;
+		@apply bg-dark-greeny text-white/55 border border-white/10;
+		@apply transition-colors duration-200;
+		@apply hover:text-yellow hover:border-yellow/60 focus-visible:text-yellow focus-visible:border-yellow/60;
+	}
+
 	blockquote {
 		@apply my-6;
 		@apply content-column;
