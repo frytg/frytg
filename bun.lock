@@ -6,7 +6,7 @@
       "devDependencies": {
         "@astrojs/markdown-remark": "7.3.10",
         "@astrojs/rss": "4.0.19",
-        "@atproto/api": "0.20.38",
+        "@atproto/api": "0.32.7",
         "@tailwindcss/vite": "4.3.5",
         "@types/node": "26.6.11",
         "astro": "7.4.13",
@@ -85,9 +85,9 @@
 
     "@atproto-labs/simple-store-memory": ["@atproto-labs/simple-store-memory@0.1.4", "https://registry.vlt.io/upstream/npm/@atproto-labs/simple-store-memory/-/simple-store-memory-0.1.4.tgz", { "dependencies": { "@atproto-labs/simple-store": "0.3.0", "lru-cache": "^10.2.0" } }, "sha512-3mKY4dP8I7yKPFj9VKpYyCRzGJOi5CEpOLPlRhoJyLmgs3J4RzDrjn323Oakjz2Aj2JzRU/AIvWRAZVhpYNJHw=="],
 
-    "@atproto/api": ["@atproto/api@0.20.38", "https://registry.vlt.io/upstream/npm/@atproto/api/-/api-0.20.38.tgz", { "dependencies": { "@atproto/common-web": "^0.5.9", "@atproto/lexicon": "^0.7.11", "@atproto/syntax": "^0.7.4", "@atproto/xrpc": "^0.8.10", "await-lock": "^3.0.0", "multiformats": "^13.0.0", "tlds": "^1.234.0", "zod": "^3.23.8" } }, "sha512-bKDVNr1uW2MW9ZSXdQoyEoQO3ieX3Id35KuVNpEmgjOmeOS20sx94dav98MQ7hUUaFok31jYSgAildJ/lA27NA=="],
+    "@atproto/api": ["@atproto/api@0.32.7", "https://registry.vlt.io/upstream/npm/@atproto/api/-/api-0.32.7.tgz", { "dependencies": { "@atproto/common-web": "^0.5.20", "@atproto/lexicon": "^0.7.22", "@atproto/syntax": "^0.7.9", "@atproto/xrpc": "^0.8.21", "await-lock": "^3.0.0", "multiformats": "^13.0.0", "tlds": "^1.234.0", "zod": "^3.23.8" } }, "sha512-MC3pyN8MEGB3W7y65N9UFhGeoyOn7KlGLW5aiNI4eaQdrbwVmbpQhQQtmbx7X6uk/hGWvAUngloIdJM6aOG7cA=="],
 
-    "@atproto/common-web": ["@atproto/common-web@0.5.17", "https://registry.vlt.io/upstream/npm/@atproto/common-web/-/common-web-0.5.17.tgz", { "dependencies": { "@atproto/lex-data": "^0.1.10", "@atproto/lex-json": "^0.1.9", "@atproto/syntax": "^0.7.7", "zod": "^3.23.8" } }, "sha512-SdtlxRHVFYV0r5E7mIsnnRqrX5jrY1rhmVkQzK+OIcdk/WTd3wamsnM/vLPZq0YWw+HlZEPisR+1B4WCXET1Sg=="],
+    "@atproto/common-web": ["@atproto/common-web@0.5.20", "https://registry.vlt.io/upstream/npm/@atproto/common-web/-/common-web-0.5.20.tgz", { "dependencies": { "@atproto/lex-data": "^0.1.11", "@atproto/lex-json": "^0.1.11", "@atproto/syntax": "^0.7.9", "zod": "^3.23.8" } }, "sha512-DluUg40waDOEG7EVaBreiEkNkXlJ1mUvhCrZjuXewUZj78dbmQ19nztgNcgqZ1viHOhiZ5gpH1JkykhnQNjKvA=="],
 
     "@atproto/did": ["@atproto/did@0.3.0", "https://registry.vlt.io/upstream/npm/@atproto/did/-/did-0.3.0.tgz", { "dependencies": { "zod": "^3.23.8" } }, "sha512-raUPzUGegtW/6OxwCmM8bhZvuIMzxG5t9oWsth6Tp91Kb5fTnHV2h/KKNF1C82doeA4BdXCErTyg7ISwLbQkzA=="],
 
@@ -97,11 +97,11 @@
 
     "@atproto/jwk-webcrypto": ["@atproto/jwk-webcrypto@0.2.0", "https://registry.vlt.io/upstream/npm/@atproto/jwk-webcrypto/-/jwk-webcrypto-0.2.0.tgz", { "dependencies": { "@atproto/jwk": "0.6.0", "@atproto/jwk-jose": "0.1.11", "zod": "^3.23.8" } }, "sha512-UmgRrrEAkWvxwhlwe30UmDOdTEFidlIzBC7C3cCbeJMcBN1x8B3KH+crXrsTqfWQBG58mXgt8wgSK3Kxs2LhFg=="],
 
-    "@atproto/lex-data": ["@atproto/lex-data@0.1.10", "https://registry.vlt.io/upstream/npm/@atproto/lex-data/-/lex-data-0.1.10.tgz", { "dependencies": { "multiformats": "^13.0.0", "tslib": "^2.8.1", "unicode-segmenter": "^0.14.0" } }, "sha512-SLnmB30avSABQCwp1DX3q/D/pvjB3qMYf/G7VU8SbJIzDwZxzEY96Cxmukyx0JXN4iN6VRYhhTPK3v1oaO1+nA=="],
+    "@atproto/lex-data": ["@atproto/lex-data@0.1.11", "https://registry.vlt.io/upstream/npm/@atproto/lex-data/-/lex-data-0.1.11.tgz", { "dependencies": { "multiformats": "^13.0.0", "tslib": "^2.8.1", "unicode-segmenter": "^0.14.0" } }, "sha512-m4fZaj9tGcGlRdsP9fLr8+UCutv8ahClYNGkrS+29ZGcen9E4336wggUyzq/XTOKo69Qa2FRVG79pareXh7mFQ=="],
 
-    "@atproto/lex-json": ["@atproto/lex-json@0.1.9", "https://registry.vlt.io/upstream/npm/@atproto/lex-json/-/lex-json-0.1.9.tgz", { "dependencies": { "@atproto/lex-data": "^0.1.10", "tslib": "^2.8.1" } }, "sha512-9geZuufwIVPSj9fniG7Ua3ZRq1DEpHCB9TGaHPHLpa0WKjjLvY2UMxvERpN97JIimusOWtPGOnzKtwQHMC371w=="],
+    "@atproto/lex-json": ["@atproto/lex-json@0.1.11", "https://registry.vlt.io/upstream/npm/@atproto/lex-json/-/lex-json-0.1.11.tgz", { "dependencies": { "@atproto/lex-data": "^0.1.11", "tslib": "^2.8.1" } }, "sha512-ZsU6qtE0eM5P+gzdZseHwRjOAXIt8K5Q+5Q+clMo6y0VV72ieTUK5WcffNFkj6+NUJIBKGy3QmlbnI6eu4xBZA=="],
 
-    "@atproto/lexicon": ["@atproto/lexicon@0.7.19", "https://registry.vlt.io/upstream/npm/@atproto/lexicon/-/lexicon-0.7.19.tgz", { "dependencies": { "@atproto/common-web": "^0.5.17", "@atproto/syntax": "^0.7.7", "multiformats": "^13.0.0", "zod": "^3.23.8" } }, "sha512-O9Igzy9RAWQRoH+N6xC8O6qMtQ5UR55bQqbL9a7k7Ou8Z1WV/6ePR6NOFqTIQNFd4XEHxJhGXzcGDR8eM7QdIw=="],
+    "@atproto/lexicon": ["@atproto/lexicon@0.7.22", "https://registry.vlt.io/upstream/npm/@atproto/lexicon/-/lexicon-0.7.22.tgz", { "dependencies": { "@atproto/common-web": "^0.5.20", "@atproto/syntax": "^0.7.9", "multiformats": "^13.0.0", "zod": "^3.23.8" } }, "sha512-rtQVHinp+JaxVrB15UJo2DFXpnXJ/WaFxryEFFbuefyfXdtIxmouESS47WfkT8DxfJdKBiHWLibCcQOw99adKQ=="],
 
     "@atproto/oauth-client": ["@atproto/oauth-client@0.6.1", "https://registry.vlt.io/upstream/npm/@atproto/oauth-client/-/oauth-client-0.6.1.tgz", { "dependencies": { "@atproto-labs/did-resolver": "^0.2.6", "@atproto-labs/fetch": "^0.2.3", "@atproto-labs/handle-resolver": "^0.3.6", "@atproto-labs/identity-resolver": "^0.3.6", "@atproto-labs/simple-store": "^0.3.0", "@atproto-labs/simple-store-memory": "^0.1.4", "@atproto/did": "^0.3.0", "@atproto/jwk": "^0.6.0", "@atproto/oauth-types": "^0.6.3", "@atproto/xrpc": "^0.7.7", "core-js": "^3", "multiformats": "^9.9.0", "zod": "^3.23.8" } }, "sha512-QTLbEFyv7EJuwJf4A8IZnsylK5wwrzrSsxy0INcZf9zktPVQvgckWhSvbfK8alp60M+rwWfQQAlodcCF4WB78A=="],
 
@@ -109,9 +109,9 @@
 
     "@atproto/oauth-types": ["@atproto/oauth-types@0.6.3", "https://registry.vlt.io/upstream/npm/@atproto/oauth-types/-/oauth-types-0.6.3.tgz", { "dependencies": { "@atproto/did": "^0.3.0", "@atproto/jwk": "^0.6.0", "zod": "^3.23.8" } }, "sha512-jdKuoPknJuh/WjI+mYk7agSbx9mNVMbS6Dr3k1z2YMY2oRiCQjxYBuo4MLKATbxj05nMQaZRWlHRUazoAu5Cng=="],
 
-    "@atproto/syntax": ["@atproto/syntax@0.7.7", "https://registry.vlt.io/upstream/npm/@atproto/syntax/-/syntax-0.7.7.tgz", { "dependencies": { "iso-datestring-validator": "^2.2.2", "tslib": "^2.8.1" } }, "sha512-MJ+QUo8yzAGP2SOQKs2CBI2ouY5KaO9Pv5a7laX3xtrkfWmS/s96L/FCJm5VBHEvKXmd6ap/HSGypYclQcfoWA=="],
+    "@atproto/syntax": ["@atproto/syntax@0.7.9", "https://registry.vlt.io/upstream/npm/@atproto/syntax/-/syntax-0.7.9.tgz", { "dependencies": { "iso-datestring-validator": "^2.2.2", "tslib": "^2.8.1" } }, "sha512-jC4JsFc2MdDS69+AuLdJo2dyI1K4UJiCn5ys77Ml8jxG6YdvcIO86jJW4gmNNALP9+VROBGE5MtbyJlUNm/LHQ=="],
 
-    "@atproto/xrpc": ["@atproto/xrpc@0.8.18", "https://registry.vlt.io/upstream/npm/@atproto/xrpc/-/xrpc-0.8.18.tgz", { "dependencies": { "@atproto/lexicon": "^0.7.19", "zod": "^3.23.8" } }, "sha512-MrWYmMV1KrXm1DM4E9CA67i/jAemoMBDh+Wo2N63daNOtf1cUWdRc3COF0tjJTuHG5qLmk4HTR5SfrgFyFEs0A=="],
+    "@atproto/xrpc": ["@atproto/xrpc@0.8.21", "https://registry.vlt.io/upstream/npm/@atproto/xrpc/-/xrpc-0.8.21.tgz", { "dependencies": { "@atproto/lexicon": "^0.7.22", "zod": "^3.23.8" } }, "sha512-s6+VJnhNk873SYJISlie6qxts135Mo0OtBLDFcsKqXmv4tGoVTr8PBD96IJE+9fsDR1w1+fSYNbd/H28rmD54A=="],
 
     "@babel/helper-string-parser": ["@babel/helper-string-parser@7.29.14", "https://registry.vlt.io/upstream/npm/@babel/helper-string-parser/-/helper-string-parser-7.29.14.tgz", {}, "sha512-CXvKMFvM80ihI7Vox9jb+kQjnyjESQNPM+vB7U0Zz6TWuZA+Z/FL0QPMH300h33qJtIx+REeBhXqWOPW48TcAQ=="],
 

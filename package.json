@@ -5,7 +5,7 @@
 	"devDependencies": {
 		"@astrojs/markdown-remark": "7.3.10",
 		"@astrojs/rss": "4.0.19",
-		"@atproto/api": "0.20.38",
+		"@atproto/api": "0.32.7",
 		"@tailwindcss/vite": "4.3.5",
 		"@types/node": "26.6.11",
 		"astro": "7.4.13",
