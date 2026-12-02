@@ -104,7 +104,7 @@ Prefer the filename form for peer posts in the same section — it survives slug
 - run `just test`, `just lint`, and `just build`; the build also runs the editorial regression tests in
   `.scripts/verify-editorial.ts`.
   use `just preview` to check narrow and desktop layouts locally.
-- design reference: [dotfiles design system](https://tangled.org/frytg.digital/dotfiles/blob/main/context/DESIGN.md).
+- design reference: [dotfiles design system](https://tangled.org/frytg.digital/dotfiles/blob/main/docs/DESIGN.md).
 
 mdx is not needed here: the `{#id .class}` heading markers plus positional inference cover this site's
 needs. mdx would make sense only if pages later need real components or embedded interactivity.
