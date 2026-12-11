@@ -45,7 +45,7 @@ Selected infrastructure, broadcast-tech, and backend engineering projects — fr
 
 ### avenTOURa — Travel website rebuild on a modern CMS {#aventoura .editorial-row}
 
-- **Context**: [avenTOURa](https://www.aventoura.de/) is a Freiburg- and Havana-based travel specialist for South and Central America, Cuba, and the Caribbean. Their website carries hundreds of trip, destination, and blog pages, and the team wanted a faster site they can edit on their own.
+- **Context**: [avenTOURa](https://www.aventoura.de/) is a Freiburg-based travel specialist for South and Central America, Cuba, and the Caribbean. Their website carries hundreds of trip, destination, and blog pages, and the team wanted a faster site they can edit on their own.
 - **What I built**: I planned and built the full relaunch, from the first proposal to go-live:
   - **CMS & content** — A content model for pages, destinations, travel tips, guest reviews, and the travel blog in one new admin panel, plus the migration of all existing content into it.
   - **Trip catalogue** — An integration with the booking catalogue, so trips, dates, and prices on the site always match the system the team already works in.
