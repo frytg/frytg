@@ -71,17 +71,18 @@
 			@apply my-10 sm:my-14 px-0;
 		}
 
-		/* media directly above a row leads that row: the hairline sits above the media, not between the two.
-		   the block before the media draws it, because the media wrapper is narrower than the page */
-		> :has(+ .content-column + .editorial-row) {
+		/* media between two rows leads the row below: the hairline sits above the media, not between the two.
+		   the row before the media draws it, because the media wrapper is narrower than the page.
+		   only after a row or section, whose bottom padding keeps the hairline clear of the text */
+		> :is(.editorial-row, .editorial-section):has(+ .content-column + .editorial-row) {
 			@apply border-b border-mid-dark-greeny;
 		}
 
-		> .content-column:has(+ .editorial-row) {
+		> :is(.editorial-row, .editorial-section) + .content-column:has(+ .editorial-row) {
 			@apply pt-2 sm:pt-6;
 		}
 
-		> .content-column + .editorial-row {
+		> :is(.editorial-row, .editorial-section) + .content-column + .editorial-row {
 			@apply border-t-0 pt-2 sm:pt-4;
 		}
 

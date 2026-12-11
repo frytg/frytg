@@ -95,8 +95,8 @@ Prefer the filename form for peer posts in the same section — it survives slug
 - use `{.editorial-section}` for full-width chapters or contact sections; nested split headings work too.
 - a peer or higher-level heading ends the section. horizontal rules also end it; standalone image-pipeline media
   stays outside split rows so photos keep their full-width placement.
-- media placed directly above a split row leads that row: the hairline sits above the media, and the row below
-  drops its own.
+- media placed between two rows leads the row below: the hairline sits above the media, and the row below
+  drops its own. media after a plain paragraph keeps the hairline below it.
 - everything else is inferred from position; no per-paragraph markers needed:
   paragraph before `h1` → path, first paragraph after `h1` → intro, paragraph after the cta row → context;
   in a row body the first paragraph → summary and the last → note; in a section body a paragraph before a
