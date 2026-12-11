@@ -71,6 +71,20 @@
 			@apply my-10 sm:my-14 px-0;
 		}
 
+		/* media directly above a row leads that row: the hairline sits above the media, not between the two.
+		   the block before the media draws it, because the media wrapper is narrower than the page */
+		> :has(+ .content-column + .editorial-row) {
+			@apply border-b border-mid-dark-greeny;
+		}
+
+		> .content-column:has(+ .editorial-row) {
+			@apply pt-2 sm:pt-6;
+		}
+
+		> .content-column + .editorial-row {
+			@apply border-t-0 pt-2 sm:pt-4;
+		}
+
 		.editorial-body {
 			min-width: 0;
 
