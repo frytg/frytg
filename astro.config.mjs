@@ -8,21 +8,43 @@ import { rehypeMarkup } from './src/plugins/rehype-markup.ts'
 import { remarkImages } from './src/plugins/remark-images.ts'
 import { remarkSiblingLinks } from './src/plugins/remark-sibling-links.ts'
 
-// Inter (opsz + wght axes) from the pinned Fontsource package, one @font-face per subset and style.
-// The npm font provider can't read local files in this Astro version, so the local provider points at the package.
-// unicode.json maps each subset to its unicode-range, so browsers only download the subsets a page uses.
-// Latin goes first: Astro sizes the metric-matched fallback font from the first variant.
-const { latin, ...INTER_OTHER_SUBSETS } = JSON.parse(
-	readFileSync(new URL('./node_modules/@fontsource-variable/inter/unicode.json', import.meta.url), 'utf8')
-)
-const INTER_VARIANTS = Object.entries({ latin, ...INTER_OTHER_SUBSETS }).flatMap(([subset, unicodeRange]) =>
-	['normal', 'italic'].map((style) => ({
-		weight: '100 900',
-		style,
-		unicodeRange: unicodeRange.split(','),
-		src: [`@fontsource-variable/inter/files/inter-${subset}-opsz-${style}.woff2`],
-	}))
-)
+/**
+ * Build Astro local font variants from a Fontsource package's unicode.json,
+ * placing the latin subset first so Astro sizes metric-matched fallbacks from it.
+ * @param {string} pkg Package name in node_modules.
+ * @param {string} slug Filename prefix inside `files/`.
+ * @param {string} fileToken Axis or weight segment in the woff2 filename (`opsz` or `400`).
+ * @param {string} weight CSS font-weight value or range.
+ * @param {readonly string[]} styles Font styles to include.
+ * @returns {Array<{ weight: string; style: string; unicodeRange: string[]; src: string[] }>} Local provider variants.
+ */
+const fontsourceVariants = (pkg, slug, fileToken, weight, styles) => {
+	const { latin, ...otherSubsets } = JSON.parse(
+		readFileSync(new URL(`./node_modules/${pkg}/unicode.json`, import.meta.url), 'utf8')
+	)
+	return Object.entries({ latin, ...otherSubsets }).flatMap(([subset, unicodeRange]) =>
+		styles.map((style) => ({
+			weight,
+			style,
+			unicodeRange: unicodeRange.split(','),
+			src: [`${pkg}/files/${slug}-${subset}-${fileToken}-${style}.woff2`],
+		}))
+	)
+}
+
+// Self-hosted fonts from pinned Fontsource packages, one @font-face per subset and style.
+// The npm font provider can't read local files in this Astro version, so the local provider points at each package.
+const INTER_VARIANTS = fontsourceVariants('@fontsource-variable/inter', 'inter', 'opsz', '100 900', [
+	'normal',
+	'italic',
+])
+const INSTRUMENT_SERIF_VARIANTS = fontsourceVariants('@fontsource/instrument-serif', 'instrument-serif', '400', '400', [
+	'normal',
+])
+const GEIST_MONO_VARIANTS = fontsourceVariants('@fontsource/geist-mono', 'geist-mono', '400', '400', [
+	'normal',
+	'italic',
+])
 
 export default defineConfig({
 	site: 'https://www.frytg.digital',
@@ -37,6 +59,18 @@ export default defineConfig({
 			name: 'Inter',
 			cssVariable: '--font-inter',
 			options: { variants: INTER_VARIANTS },
+		},
+		{
+			provider: fontProviders.local(),
+			name: 'Instrument Serif',
+			cssVariable: '--font-instrument-serif',
+			options: { variants: INSTRUMENT_SERIF_VARIANTS },
+		},
+		{
+			provider: fontProviders.local(),
+			name: 'Geist Mono',
+			cssVariable: '--font-geist-mono',
+			options: { variants: GEIST_MONO_VARIANTS },
 		},
 	],
 	markdown: {
