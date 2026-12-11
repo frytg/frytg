@@ -176,8 +176,11 @@ export const renderResponsivePicture = async (
 		if (!existsSync(cached)) {
 			await writeFile(cached, await readFile(absolute))
 		}
+		// intrinsic size reserves the image's space before it loads, so the content below does not jump
+		const svgMeta = await sharp(absolute).metadata()
+		const sizeAttr = svgMeta.width && svgMeta.height ? ` width="${svgMeta.width}" height="${svgMeta.height}"` : ''
 		return `<div class="content-column my-8 overflow-hidden">
-	<img class="w-full h-auto" src="${IMAGE_PUBLIC_PREFIX}/${svgName}" alt="${altAttr}"${titleAttr}${loadAttr} />
+	<img class="w-full h-auto" src="${IMAGE_PUBLIC_PREFIX}/${svgName}"${sizeAttr} alt="${altAttr}"${titleAttr}${loadAttr} />
 </div>`
 	}
 

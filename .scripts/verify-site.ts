@@ -337,6 +337,20 @@ const main = async (): Promise<void> => {
 	}
 	console.log(`OK ${checkedInternalLinks} internal links and #fragments verified`)
 
+	let checkedPipelineImages = 0
+	for (const [filePath, html] of htmlByPath) {
+		for (const match of html.matchAll(/<img\b[^>]*\bsrc="\/_images\/[^"]+"[^>]*>/g)) {
+			const tag = match[0]
+			if (!/\bwidth="\d+"/.test(tag) || !/\bheight="\d+"/.test(tag)) {
+				console.error(`Image without width and height in ${filePath}: ${tag}`)
+				failures += 1
+				continue
+			}
+			checkedPipelineImages += 1
+		}
+	}
+	console.log(`OK ${checkedPipelineImages} pipeline images carry width and height`)
+
 	if (failures > 0) {
 		console.error(`\nSite verification failed (${failures} issue${failures === 1 ? '' : 's'}).`)
 		process.exit(1)
