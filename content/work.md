@@ -41,7 +41,7 @@ Selected infrastructure, broadcast-tech, and backend engineering projects — fr
 - **Stack**: Voice-assistant platforms, backend APIs, live radio metadata, audio delivery, hosted infrastructure.
 - **Outcome**: ARD Sounds radio, news, and podcast content is available by voice on smart speakers — no screen, app, or radio set required.
 
-![Daniel Freytag in live broadcast control rooms and production setups](images/about/web-about-2024-q1-3@2x.webp)
+![Abstract view of the avenTOURa homepage: header with logo, hero photo with trip search, and destination tiles](images/work/aventoura-website-brand.svg)
 
 ### avenTOURa — Travel website rebuild on a modern CMS {#aventoura .editorial-row}
 
@@ -61,6 +61,8 @@ Selected infrastructure, broadcast-tech, and backend engineering projects — fr
 - **What I built**: A reusable pattern where every server and cloud resource is described in code and can be rebuilt on demand. That covers the machine setup, the running services, CDN, DNS, file storage, encrypted secrets, automated backups, and logs and metrics. The public example is my own small servers, at home and at the edge, in **[`frytg.digital/locally`](https://tangled.org/frytg.digital/locally)** ([background write-up](/blog/2026-w35-weeknotes-no10/)), which runs a Mastodon site ([`beoriginal.social`](https://beoriginal.social/)), a private chat server, and my own Bluesky server.
 - **Stack**: NixOS, Terraform, Kubernetes, automated encrypted backups, and an observability stack.
 - **Outcome**: The same pattern works from a large cloud host down to a small machine at home. Any part can be rebuilt from scratch with one command, secrets stay encrypted, backups run off-site, and logs and metrics are there, so someone new can get the same system running from the project files alone.
+
+![Daniel Freytag in live broadcast control rooms and production setups](images/about/web-about-2024-q1-3@2x.webp)
 
 ### `feather-ai-proxy` & `feather-ai-chat` — Self-hosted LLM gateway & native client {#feather-ai-proxy-chat-self-hosted-llm-gateway-native-client .editorial-row}
 
