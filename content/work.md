@@ -1,7 +1,7 @@
 ---
 title: 'Work & Case Studies – DevOps, Broadcast Tech & EU Cloud'
 date: 2026-10-23T08:00:00+00:00
-seo_description: 'Selected engineering case studies by Daniel Freytag: ARD Eventhub real-time radio metadata, ARD RAKI responsible AI for ARD Popnacht, ARD Sounds voice assistants, declarative IaC, and self-hosted AI gateways.'
+seo_description: 'Selected engineering case studies by Daniel Freytag: ARD Eventhub real-time radio metadata, ARD RAKI responsible AI for ARD Popnacht, ARD Sounds voice assistants, the avenTOURa travel website rebuild, declarative IaC, and self-hosted AI gateways.'
 image: 'images/og-card/work-2026-Q4-A-2x1.jpg'
 type: 'page'
 layout: 'editorial'
@@ -42,6 +42,17 @@ Selected infrastructure, broadcast-tech, and backend engineering projects — fr
 - **Outcome**: ARD Sounds radio, news, and podcast content is available by voice on smart speakers — no screen, app, or radio set required.
 
 ![Daniel Freytag in live broadcast control rooms and production setups](images/about/web-about-2024-q1-3@2x.webp)
+
+### avenTOURa — Travel website rebuild on a modern CMS {#aventoura .editorial-row}
+
+- **Context**: [avenTOURa](https://www.aventoura.de/) is a Freiburg- and Havana-based travel specialist for South and Central America, Cuba, and the Caribbean. Their website carries hundreds of trip, destination, and blog pages, and the team wanted a faster site they can edit on their own.
+- **What I built**: I planned and built the full relaunch, from the first proposal to go-live:
+  - **CMS & content** — A content model for pages, destinations, travel tips, guest reviews, and the travel blog in one new admin panel, plus the migration of all existing content into it.
+  - **Trip catalogue** — An integration with the booking catalogue, so trips, dates, and prices on the site always match the system the team already works in.
+  - **Search & sharing** — Redirects for every existing URL, structured data, sitemaps, and social previews, checked with before-and-after audits.
+  - **Operations** — Edge caching, inquiry and contact forms with email delivery, DNS as code, automated tests, and agent tooling for bulk content updates.
+- **Stack**: Astro, EmDash, Tailwind CSS, Cloudflare, Terraform.
+- **Outcome**: Live since late November 2026, about seven weeks after the first commit. Pages are served from the edge, carry structured data for search engines and AI assistants, and the team edits content without touching code.
 
 ### Declarative Infrastructure as Code {#declarative-iac .editorial-row}
 

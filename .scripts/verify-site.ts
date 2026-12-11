@@ -258,6 +258,7 @@ const main = async (): Promise<void> => {
 			'ard-eventhub-real-time-radio-metadata-distribution',
 			'ard-raki-popnacht',
 			'ard-sounds-voice-assistants',
+			'aventoura',
 			'declarative-iac',
 			'feather-ai-proxy-chat-self-hosted-llm-gateway-native-client',
 		]

@@ -49,7 +49,7 @@ build a new service or make an existing one easier to trust. APIs, integrations,
 
 replace an aging website with something faster and easier to maintain. statically generated sites or a modern CMS; keeping existing content and URLs in mind, simplifying publishing, and giving your team a clear editing workflow.
 
-a site your team can update; a setup someone else can maintain.
+[avenTOURa: travel website rebuild on a modern CMS](/work/#aventoura)
 
 ## responsible AI adoption & integration {#responsible-ai-adoption-integration .editorial-row}
 
