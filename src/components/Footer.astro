@@ -17,48 +17,47 @@ const year = new Date().getFullYear()
 const mailto = `mailto:${site.author.email}?subject=Project%20inquiry%20%E2%80%93%20frytg.digital`
 ---
 
-<div id="footer" class="content-column-wide py-12 sm:py-14">
+<div id="footer" class="content-column-wide pt-6 pb-12 sm:pt-9 sm:pb-14">
 	<section
 		aria-labelledby="footer-availability"
-		class="border border-white/10 bg-dark-greeny/60 px-5 py-5 text-left sm:flex sm:items-center sm:justify-between sm:gap-6 sm:px-6"
+		class="bg-dark-greeny p-6 text-left sm:flex sm:items-center sm:justify-between sm:gap-8 sm:p-8"
 	>
 		<div>
-			<p id="footer-availability" class="footer-copy text-sm font-medium text-white">
-				<span class="signal-mark" data-signal aria-hidden="true">....+#+....</span>
-				{site.availability}
+			<p id="footer-availability" class="footer-copy text-base sm:text-lg font-semibold leading-snug text-off-white">
+				<span class="signal-mark" data-signal aria-hidden="true">#+.........</span>{site.availability}
 			</p>
-			<p class="footer-copy mt-1 text-meta">
+			<p class="footer-copy mt-2 max-w-[560px] text-base leading-[1.55] text-fake-grey">
 				DevOps, EU cloud migrations, broadcast/audio backends &amp; responsible AI — remote across DE/AT/CH/EU, based
 				near Freiburg.
 			</p>
 		</div>
-		<div class="mt-4 flex shrink-0 flex-wrap items-center gap-3 sm:mt-0">
+		<div class="mt-5 flex shrink-0 flex-wrap items-center gap-x-8 gap-y-3 sm:mt-0">
 			<a
 				href={mailto}
-				class="inline-flex items-center border border-yellow bg-yellow px-3.5 py-1.5 text-sm font-semibold !text-greeny !no-underline transition-colors hover:border-white hover:bg-white hover:!text-greeny lowercase"
+				class="text-base font-semibold !text-yellow !underline decoration-yellow decoration-1 underline-offset-[4px] transition-[text-decoration-thickness] duration-150 hover:decoration-2 focus-visible:decoration-2"
 			>
 				{site.author.email}
 			</a>
 			<a
 				href="/services/"
-				class="inline-flex items-center border border-white/25 px-3.5 py-1.5 text-sm font-medium text-white !no-underline transition-colors hover:border-yellow hover:!text-yellow lowercase"
+				class="text-base font-semibold !text-off-white !underline decoration-off-white decoration-1 underline-offset-[4px] transition-[text-decoration-thickness] duration-150 hover:decoration-2 focus-visible:decoration-2"
 			>
 				Explore services
 			</a>
 		</div>
 	</section>
 
-	<div class="mt-10 grid gap-8 sm:grid-cols-[minmax(0,1.5fr)_auto_auto] sm:gap-12">
+	<div class="mt-12 sm:mt-14 grid gap-8 sm:grid-cols-[minmax(0,1fr)_9.5rem_auto] sm:gap-x-10">
 		<div>
-			<p class="footer-copy text-base font-semibold text-white">{site.author.name}</p>
-			<p class="footer-copy mt-1 text-sm text-white/80">Freelance {site.author.jobTitle}</p>
-			<p class="footer-copy mt-3 max-w-md text-meta">
+			<p class="footer-copy text-base font-semibold text-off-white">{site.author.name}</p>
+			<p class="footer-copy mt-2.5 text-sm leading-[1.65] text-fake-grey">Freelance {site.author.jobTitle}</p>
+			<p class="footer-copy max-w-md text-sm leading-[1.65] text-fake-grey">
 				DevOps and backend engineering for media, broadcast audio, and EU-sovereign cloud infrastructure.
 			</p>
 			<address class="not-italic">
-				<p class="footer-copy mt-3 text-sm text-white/80">
+				<p class="footer-copy text-sm leading-[1.65] text-fake-grey">
 					<a href={`mailto:${site.author.email}`}>{site.author.email}</a>
-					<span class="text-white/35" aria-hidden="true"> · </span>
+					<span aria-hidden="true"> · </span>
 					near Freiburg, Germany
 				</p>
 			</address>
@@ -96,28 +95,28 @@ const mailto = `mailto:${site.author.email}?subject=Project%20inquiry%20%E2%80%9
 		</nav>
 	</div>
 
-	<div class="mt-10 border-t border-white/10 pt-6">
+	<div class="mt-10 sm:mt-12 border-t border-mid-dark-greeny pt-6">
 		<div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-			<p class="footer-copy text-meta">© {year} {site.author.name}</p>
-			<ul class="footer-list shrink-0">
-				<li class="text-sm">
-					<a href="/legal/">Impressum &amp; Datenschutz</a>
-				</li>
-			</ul>
-		</div>
-		<div class="mt-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-			<p class="footer-copy text-meta">
+			<div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+				<p class="footer-copy text-[13px] text-fake-grey">© {year} {site.author.name}</p>
+				<ul class="footer-list shrink-0">
+					<li class="!text-[13px] !leading-normal">
+						<a href="/legal/">Impressum &amp; Datenschutz</a>
+					</li>
+				</ul>
+			</div>
+			<p class="footer-copy text-[13px] text-fake-grey">
 				No cookies stored. Analytics by{' '}
 				<a href="https://usefathom.com/ref/DJCJEW" target="_blank" rel="noopener noreferrer">Fathom</a> and self-hosted{' '}
 				<a href="https://github.com/umami-software/umami" target="_blank" rel="noopener noreferrer">Umami</a>.
 			</p>
-			<div class="flex items-center gap-4">
-				<img class="h-6 w-auto opacity-80" src="/eu-flag-color.svg" alt="European Union" title="European Union" loading="lazy" />
-				<img class="h-6 w-auto opacity-80" src={beOriginal} alt="Be Original" loading="lazy" />
-				<a href="/" title="FRYTG digital" class="inline-flex items-center">
-					<img class="h-5 w-auto opacity-70 transition-opacity hover:opacity-100" src={logo} alt="FRYTG digital" />
-				</a>
-			</div>
+		</div>
+		<div class="mt-4 flex items-center justify-end gap-4">
+			<img class="h-6 w-auto opacity-80" src="/eu-flag-color.svg" alt="European Union" title="European Union" loading="lazy" />
+			<img class="h-6 w-auto opacity-80" src={beOriginal} alt="Be Original" loading="lazy" />
+			<a href="/" title="FRYTG digital" class="inline-flex items-center">
+				<img class="h-5 w-auto opacity-70 transition-opacity hover:opacity-100" src={logo} alt="FRYTG digital" />
+			</a>
 		</div>
 	</div>
 </div>

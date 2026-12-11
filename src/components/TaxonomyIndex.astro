@@ -32,7 +32,7 @@ const { title, terms, termBase, categories } = Astro.props
 		terms.map((term) => (
 			<article class="blog-list-item">
 				<h2 class="!text-2xl sm:!text-3xl !mt-0 !mb-2">
-					<a class="no-underline hover:text-yellow transition-colors" href={`/${termBase}/${term.slug}/`}>
+					<a class="no-underline hover:underline decoration-2 underline-offset-[4px]" href={`/${termBase}/${term.slug}/`}>
 						{term.name}
 					</a>
 				</h2>

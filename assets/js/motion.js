@@ -4,8 +4,8 @@
 const SIGNAL_MS = 160
 const SIGNAL_WIDTH = 11
 
-// Revealed words activate once they pass 65% of the viewport height.
-const REVEAL_TRIGGER_MARGIN = '0px 0px -35% 0px'
+// Revealed words activate once they enter the lower viewport cleanly.
+const REVEAL_TRIGGER_MARGIN = '0px 0px -10% 0px'
 const REVEAL_STEP_MS = 60
 const REVEAL_MAX_DELAY_MS = 600
 

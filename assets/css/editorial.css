@@ -1,6 +1,6 @@
 @layer components {
 	.editorial-page {
-		@apply w-full max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-16;
+		@apply w-full max-w-[calc(1000px+3rem)] mx-auto px-5 sm:px-6 pt-10 pb-0 sm:pt-[3.375rem];
 
 		:where(h1, h2, h3, h4, p, ul, ol, hr) {
 			@apply mx-0 max-w-none px-0;
@@ -9,17 +9,28 @@
 
 		ul,
 		ol {
-			@apply ps-6;
+			@apply ps-[1.625rem];
 		}
 
 		> h1 {
-			@apply mt-0 mb-6 text-4xl sm:text-6xl font-semibold tracking-tight;
-			max-width: 16ch;
+			@apply mt-0 mb-5 text-[2.25rem] sm:text-[3.25rem] leading-[1.15] font-semibold tracking-[-0.03em] text-off-white;
+			max-width: 22ch;
 
 			code {
 				@apply bg-transparent border-0 p-0;
 				font-size: inherit;
 			}
+		}
+
+		> .title-style,
+		.editorial-intro {
+			@apply mt-0 mb-0 !text-[1.375rem] sm:!text-[2.125rem] !leading-[1.38] font-normal tracking-[-0.02em] text-off-white;
+			max-width: 820px;
+			text-wrap: wrap;
+		}
+
+		> .cta-row {
+			@apply mt-10 mb-12 sm:mt-11 sm:mb-14;
 		}
 
 		h2,
@@ -28,35 +39,36 @@
 			scroll-margin-top: 2rem;
 		}
 
+		> h2 {
+			@apply mt-12 sm:mt-16 mb-6 pt-10 sm:pt-14 border-t border-mid-dark-greeny;
+			@apply text-[1.625rem] sm:text-[2.125rem] leading-[1.2] font-semibold tracking-[-0.02em] text-off-white;
+		}
+
+		> .tagline-reveal + h2,
+		> .tagline-reveal + hr + h2 {
+			@apply mt-0 border-t-0;
+		}
+
 		> hr {
-			/* section headings already provide the visual separators */
+			/* section borders provide the visual hairlines */
 			@apply hidden;
 		}
 
 		.editorial-path {
-			@apply mt-0 mb-5 text-sm text-gray/80;
+			@apply mt-0 mb-4 font-mono text-base text-sage;
 
 			code {
-				@apply bg-transparent border-0 p-0 text-sm;
-			}
-		}
-
-		.editorial-intro {
-			@apply mt-0 text-lg sm:text-xl leading-relaxed;
-			max-width: 42rem;
-		}
-
-		.cta-row {
-			@apply my-6;
-
-			a {
-				@apply min-h-11 justify-center;
+				@apply bg-transparent border-0 p-0 text-sage;
 			}
 		}
 
 		.editorial-context {
-			@apply mt-0 mb-12 sm:mb-16 text-base text-gray/80;
-			max-width: 42rem;
+			@apply mt-0 mb-10 sm:mb-14 text-base sm:text-lg leading-[1.65] text-fake-grey;
+		}
+
+		> .content-column,
+		.editorial-body > .content-column {
+			@apply my-10 sm:my-14 px-0;
 		}
 
 		.editorial-body {
@@ -72,85 +84,112 @@
 
 			/* shared default for body paragraphs: summaries, leads, and prose */
 			> :where(p) {
-				@apply text-base sm:text-lg leading-relaxed;
-				max-width: 46rem;
+				@apply text-base sm:text-lg leading-[1.65] text-fake-grey;
+			}
+
+			> .cta-row {
+				@apply mt-8 mb-0 sm:mt-10;
 			}
 		}
 
 		.editorial-row {
-			@apply grid gap-3 border-t border-white/15 py-6 sm:py-8;
+			@apply grid gap-y-5 border-t border-mid-dark-greeny pt-10 pb-12 sm:pt-14 sm:pb-16;
 
 			> :is(h2, h3, h4) {
-				@apply m-0 text-2xl leading-snug tracking-tight;
+				@apply m-0 text-[1.375rem] sm:text-[1.625rem] leading-[1.25] font-semibold tracking-[-0.02em] text-off-white;
 			}
 
-			> .editorial-body > ul > li + li {
-				@apply mt-4;
+			> .editorial-body > ul {
+				@apply my-6 ps-[1.625rem];
+
+				&:first-child {
+					@apply mt-0;
+				}
+
+				&:last-child {
+					@apply mb-0;
+				}
+
+				> li {
+					@apply my-0;
+				}
+
+				> li + li {
+					@apply mt-4;
+				}
 			}
 		}
 
 		.editorial-section {
-			@apply border-t border-white/15 py-10 sm:py-12;
+			@apply border-t border-mid-dark-greeny pt-10 pb-12 sm:pt-14 sm:pb-16;
 
 			> :is(h2, h3, h4) {
-				@apply mt-0 mb-5 text-3xl sm:text-4xl leading-tight tracking-tight;
+				@apply mt-0 mb-6 text-[1.625rem] sm:text-[2.125rem] leading-[1.2] font-semibold tracking-[-0.02em] text-off-white;
 			}
 		}
 
 		.editorial-note {
-			@apply mt-3 text-base text-gray/80;
-			max-width: 46rem;
-
-			a {
-				@apply inline-block py-2;
-			}
+			@apply mt-6 text-base sm:text-lg leading-[1.65] text-fake-grey;
 		}
 
 		.editorial-list-lead {
-			@apply text-lg text-gray/80;
+			@apply text-base sm:text-lg leading-[1.65] text-fake-grey;
 		}
 
 		.editorial-list-lead + ul {
 			@apply grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 list-none ps-0 my-8;
 
 			> li {
-				@apply my-0 text-base leading-relaxed;
+				@apply my-0 text-base leading-[1.65] text-fake-grey;
 
 				strong {
-					@apply block text-lg font-semibold mb-2 text-white;
+					@apply block text-lg font-semibold mb-2 text-off-white;
 				}
 			}
 		}
 
-		/* contact links stay a plain list; the column treatment is for offer tiles */
+		/* contact links stay a plain bulleted list; the column treatment is for offer tiles */
 		section[aria-labelledby='contact'] .editorial-list-lead + ul {
-			@apply block list-disc ps-6 my-5;
+			@apply block list-disc ps-[1.625rem] my-6;
 
 			> li {
-				@apply my-2;
+				@apply my-0 text-base sm:text-lg leading-[1.65];
 
 				strong {
-					@apply inline mb-0 text-inherit font-semibold;
+					@apply inline mb-0 mr-1.5 text-inherit font-semibold text-off-white;
 				}
+			}
+
+			> li + li {
+				@apply mt-2.5;
 			}
 		}
 
 		/* faq questions sit inside a section, below its heading */
 		.editorial-section > .editorial-body > h3 {
-			@apply mt-8 mb-2 text-xl sm:text-2xl leading-snug tracking-tight;
+			@apply mt-8 mb-2 text-xl sm:text-2xl leading-snug tracking-[-0.02em] text-off-white;
 		}
 
-		/* large benefit statement */
+		/* editorial pull quote in Instrument Serif, sage, between hairlines; right padding keeps 3-line desktop measure while border stays full-width */
 		> .tagline-reveal {
-			@apply my-16 sm:my-24 text-4xl sm:text-5xl font-semibold tracking-tight text-white text-balance;
-			@apply leading-(--text-4xl--line-height) sm:leading-(--text-5xl--line-height);
-			max-width: 680px;
+			@apply my-0 border-t border-mid-dark-greeny py-14 sm:py-20 lg:pr-[16rem];
+			@apply font-serif text-[2.25rem] sm:text-[3rem] lg:text-[4rem] leading-[1.08] font-normal tracking-[-0.02em] text-sage text-left;
+			text-wrap: wrap;
+		}
+
+		> .tagline-reveal:not(:has(+ .editorial-row, + .editorial-section)) {
+			@apply border-b border-mid-dark-greeny;
 		}
 
 		/* motion.js mutes each word until it scrolls into view */
 		.word-reveal--ready .reveal-word {
 			opacity: 0.3;
 			transition: opacity 500ms cubic-bezier(0.22, 1, 0.36, 1);
+		}
+
+		/* sage is quieter than off-white, so keep unrevealed pull-quote words above AA large-text contrast */
+		.tagline-reveal.word-reveal--ready .reveal-word:not(.reveal-word--on) {
+			opacity: 0.6;
 		}
 
 		.word-reveal--ready .reveal-word--on {
@@ -167,14 +206,14 @@
 
 		a:focus-visible,
 		.anchor-link:focus {
-			@apply opacity-100 outline-2 outline-yellow outline-offset-4;
+			@apply opacity-100 outline-2 outline-current outline-offset-4;
 		}
 	}
 
 	@media (min-width: 48rem) {
 		.editorial-page .editorial-row {
-			@apply gap-x-12;
-			grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+			column-gap: 2.5rem;
+			grid-template-columns: minmax(0, 300fr) minmax(0, 660fr);
 		}
 	}
 

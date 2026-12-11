@@ -15,14 +15,14 @@ const { atUri, disclaimer, tags } = Astro.props
 	{
 		disclaimer && (
 			<div class="blog-post-footer-section">
-				<h5 class="!text-sm !font-medium !text-gray/80 uppercase tracking-wider !mt-0 !mb-2">Disclaimer</h5>
+				<h5 class="!text-sm !font-medium !text-sage uppercase tracking-wider !mt-0 !mb-2">Disclaimer</h5>
 				<p class="text-meta mt-0 mb-0">{disclaimer}</p>
 			</div>
 		)
 	}
 
 	<div class="blog-post-footer-section">
-		<h5 class="!text-sm !font-medium !text-gray/80 uppercase tracking-wider !mt-0 !mb-2">Connect</h5>
+		<h5 class="!text-sm !font-medium !text-sage uppercase tracking-wider !mt-0 !mb-2">Connect</h5>
 		<p class="text-meta mt-0 mb-0">
 			Subscribe via <a href="/blog/index.xml">RSS</a> or follow on <a href="/social/">social</a>.
 		</p>
@@ -31,7 +31,7 @@ const { atUri, disclaimer, tags } = Astro.props
 	{
 		atUri && (
 			<div class="blog-post-footer-section">
-				<h5 class="!text-sm !font-medium !text-gray/80 uppercase tracking-wider !mt-0 !mb-2">AT Protocol</h5>
+				<h5 class="!text-sm !font-medium !text-sage uppercase tracking-wider !mt-0 !mb-2">AT Protocol</h5>
 				<p class="text-meta mt-0 mb-0">
 					Inspect on{' '}
 					<a href={`https://pdsls.dev/${atUri}`} target="_blank" rel="noopener noreferrer">
@@ -48,7 +48,7 @@ const { atUri, disclaimer, tags } = Astro.props
 	}
 
 	<div class="blog-post-footer-section">
-		<h5 class="!text-sm !font-medium !text-gray/80 uppercase tracking-wider !mt-0 !mb-2">License</h5>
+		<h5 class="!text-sm !font-medium !text-sage uppercase tracking-wider !mt-0 !mb-2">License</h5>
 		<p class="text-meta mt-0 mb-0">
 			Unless otherwise noted, text is licensed under{' '}
 			<a
@@ -65,7 +65,7 @@ const { atUri, disclaimer, tags } = Astro.props
 	{
 		tags.length > 0 && (
 			<div class="blog-post-footer-section">
-				<h5 class="!text-sm !font-medium !text-gray/80 uppercase tracking-wider !mt-0 !mb-2">Tags</h5>
+				<h5 class="!text-sm !font-medium !text-sage uppercase tracking-wider !mt-0 !mb-2">Tags</h5>
 				<p class="text-meta mt-0 mb-0">
 					<MetaLinks items={tags.map((tag) => ({ href: `/tags/${urlize(tag)}/`, label: tag.toLowerCase() }))} />
 				</p>

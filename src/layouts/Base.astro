@@ -43,11 +43,13 @@ const escapedDescription = description
 ---
 
 <!doctype html>
-<html class="bg-mid-dark-greeny text-white font-sans selection:bg-yellow selection:text-greeny" lang={site.locale} dir="ltr">
+<html class="bg-deep-green text-fake-grey font-sans selection:bg-greeny selection:text-off-white" lang={site.locale} dir="ltr">
 	<head>
 		<title>{pageTitle}</title>
 		<meta charset="utf-8" />
 		<Font cssVariable="--font-inter" />
+		<Font cssVariable="--font-instrument-serif" />
+		<Font cssVariable="--font-geist-mono" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
 		<meta name="HandheldFriendly" content="True" />
 		<meta name="MobileOptimized" content="320" />
@@ -61,8 +63,8 @@ const escapedDescription = description
 		{noindex && <meta name="robots" content="noindex" />}
 		<link rel="apple-touch-icon" href="/favicon.png" />
 		<link rel="shortcut icon" href="/favicon.png" />
-		<meta name="theme-color" content="#293126" />
-		<meta name="msapplication-TileColor" content="#293126" />
+		<meta name="theme-color" content="#0C110B" />
+		<meta name="msapplication-TileColor" content="#0C110B" />
 		<link rel="canonical" href={canonical} itemprop="url" />
 		<meta name="url" content={canonical} />
 		<meta name="twitter:url" content={canonical} />
