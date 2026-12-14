@@ -4,16 +4,25 @@
 @source '../../src/**/*.{astro,html,js,ts}';
 
 @theme {
-	/* colors */
+	/* colors — Deep Sage */
+	--color-void: #080b08;
 	--color-deep-green: #0c110b;
-	--color-dark-greeny: #181d16;
-	--color-mid-dark-greeny: #293126;
-	--color-greeny: #3e4939;
+	--color-dark-greeny: #131713;
+	--color-mid-dark-greeny: #1b201a;
+	--color-edge: #262d25;
+	--color-greeny: #394336;
+	--color-dim: #727f6e;
 	--color-sage: #8a9c81;
+	--color-muted: #9fa99b;
 	--color-fake-grey: #d7e2cc;
 	--color-off-white: #ecebe3;
 	--color-yellow: #ffff11;
 	--color-orangey: #f09139;
+
+	/* whisper alpha hairlines */
+	--color-hairline: rgba(215, 226, 204, 0.12);
+	--color-hairline-subtle: rgba(215, 226, 204, 0.06);
+	--color-hairline-control: rgba(215, 226, 204, 0.14);
 
 	/* font families */
 	--font-sans: var(--font-inter);
@@ -65,9 +74,9 @@
 }
 
 @layer base {
-	/* Shiki css-variables theme: maps syntax tokens to the site palette without accent fills */
+	/* Shiki css-variables theme: 4-step Deep Sage tonal hierarchy without accent fills */
 	:root {
-		--astro-code-foreground: var(--color-off-white);
+		--astro-code-foreground: var(--color-fake-grey);
 		--astro-code-background: var(--color-dark-greeny);
 		--astro-code-token-constant: var(--color-off-white);
 		--astro-code-token-string: var(--color-fake-grey);
@@ -76,7 +85,7 @@
 		--astro-code-token-parameter: var(--color-fake-grey);
 		--astro-code-token-function: var(--color-off-white);
 		--astro-code-token-string-expression: var(--color-fake-grey);
-		--astro-code-token-punctuation: var(--color-sage);
+		--astro-code-token-punctuation: var(--color-muted);
 		--astro-code-token-link: var(--color-off-white);
 	}
 
@@ -94,7 +103,11 @@
 	}
 
 	a:focus-visible {
-		@apply outline-2 outline-current outline-offset-4;
+		@apply outline-2 outline-yellow outline-offset-4;
+	}
+
+	main picture img {
+		@apply rounded-[4px];
 	}
 
 	h1 {
@@ -223,37 +236,78 @@
 	}
 
 	hr {
-		@apply border-0 border-t border-mid-dark-greeny;
+		@apply border-0 border-t border-hairline;
 		@apply my-16;
 		@apply content-column;
 	}
 
 	pre {
-		@apply content-column;
+		/* align border flush with the prose column inside content-column */
+		@apply w-[calc(100%-2.5rem)] sm:w-[calc(100%-3rem)] max-w-[calc(48rem-3rem)] mx-auto my-6;
 		/* keep lines intact and scroll sideways instead of wrapping */
-		@apply whitespace-pre overflow-x-auto;
-		@apply my-6 p-4;
-		@apply bg-dark-greeny;
-		@apply border border-mid-dark-greeny;
-		@apply font-mono text-sm leading-relaxed text-off-white;
-	}
+		@apply whitespace-pre overflow-x-auto px-4 py-3.5;
+		@apply bg-dark-greeny rounded-[8px] border border-hairline;
+		@apply font-mono text-sm leading-[1.65] text-fake-grey;
+		tab-size: 2;
+		scrollbar-color: var(--color-edge) transparent;
+		scrollbar-width: thin;
 
-	/* added by assets/js/main.js; matches the pre box so the copy button pins to its corner */
-	.code-block {
-		@apply relative w-full max-w-3xl mx-auto;
+		&:focus-visible {
+			@apply outline-2 outline-yellow outline-offset-2;
+		}
 
-		pre {
-			/* keep short lines clear of the copy button */
-			@apply pr-20;
+		code {
+			@apply block min-w-max bg-transparent border-0 p-0 rounded-none;
+			@apply font-mono text-sm leading-[1.65] tracking-normal;
 		}
 	}
 
+	/* added by assets/js/main.js; single framed card with top bar so copy never overlaps code */
+	.code-block {
+		@apply w-[calc(100%-2.5rem)] sm:w-[calc(100%-3rem)] max-w-[calc(48rem-3rem)] mx-auto my-6;
+		@apply bg-dark-greeny rounded-[8px] border border-hairline overflow-hidden;
+
+		pre {
+			@apply !m-0 !w-full !max-w-none !border-0 !rounded-none !bg-transparent;
+			@apply px-4 py-3.5;
+
+			&:focus-visible {
+				@apply -outline-offset-2;
+			}
+		}
+	}
+
+	.code-block__bar {
+		@apply flex items-center justify-between gap-3 px-4 py-2;
+		@apply border-b border-hairline-subtle;
+	}
+
+	.code-block__lang {
+		@apply font-mono text-xs font-normal lowercase tracking-normal text-muted select-none;
+	}
+
 	.code-copy {
-		@apply absolute top-2 right-2;
-		@apply px-2 py-1 text-xs font-medium lowercase cursor-pointer;
-		@apply bg-dark-greeny text-fake-grey border border-greeny;
-		@apply transition-colors duration-200;
-		@apply hover:text-off-white hover:border-off-white focus-visible:text-off-white focus-visible:border-off-white;
+		@apply ml-auto px-2 py-0.5 font-mono text-xs font-medium lowercase cursor-pointer rounded-[6px];
+		@apply bg-mid-dark-greeny text-muted border border-hairline-control;
+		@apply transition-colors duration-150;
+		@apply hover:text-off-white hover:border-greeny;
+		@apply focus-visible:text-off-white focus-visible:outline-2 focus-visible:outline-yellow focus-visible:outline-offset-2;
+
+		&[data-state='copied'] {
+			@apply text-yellow border-yellow;
+		}
+
+		&[data-state='failed'] {
+			@apply text-orangey border-orangey;
+		}
+	}
+
+	/* nested code blocks stay flush with their parent list item or quote */
+	li > pre,
+	li > .code-block,
+	blockquote > pre,
+	blockquote > .code-block {
+		@apply !mx-0 !w-full !max-w-none my-4;
 	}
 
 	blockquote {
@@ -276,9 +330,11 @@
 	}
 
 	code:not(pre code) {
-		@apply font-mono text-[0.9375rem] sm:text-base font-normal tracking-normal text-off-white;
-		@apply bg-dark-greeny border border-greeny px-1.5 py-0.5;
-		@apply transition-colors duration-150;
+		@apply font-mono text-[0.875em] font-normal tracking-normal text-off-white;
+		@apply bg-dark-greeny border border-hairline rounded-[4px] px-[0.375em] py-[0.125em];
+		@apply break-words transition-colors duration-150;
+		box-decoration-break: clone;
+		-webkit-box-decoration-break: clone;
 	}
 
 	.container-custom {
@@ -287,7 +343,7 @@
 	}
 
 	.container-bold strong {
-		@apply font-semibold bg-dark-greeny px-1.5 py-0.5 text-off-white;
+		@apply font-semibold bg-dark-greeny rounded-[4px] px-1.5 py-0.5 text-off-white;
 	}
 
 	.site-header {
@@ -364,7 +420,7 @@
 	}
 
 	.blog-post-footer {
-		@apply mt-12 pt-8 border-t border-mid-dark-greeny;
+		@apply mt-12 pt-8 border-t border-hairline;
 	}
 
 	.blog-post-footer-section {

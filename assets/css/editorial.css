@@ -7,6 +7,10 @@
 			min-width: 0;
 		}
 
+		:where(pre, .code-block) {
+			@apply mx-0 w-full max-w-none;
+		}
+
 		ul,
 		ol {
 			@apply ps-[1.625rem];
@@ -40,7 +44,7 @@
 		}
 
 		> h2 {
-			@apply mt-12 sm:mt-16 mb-6 pt-10 sm:pt-14 border-t border-mid-dark-greeny;
+			@apply mt-12 sm:mt-16 mb-6 pt-10 sm:pt-14 border-t border-hairline;
 			@apply text-[1.625rem] sm:text-[2.125rem] leading-[1.2] font-semibold tracking-[-0.02em] text-off-white;
 		}
 
@@ -75,7 +79,7 @@
 		   the row before the media draws it, because the media wrapper is narrower than the page.
 		   only after a row or section, whose bottom padding keeps the hairline clear of the text */
 		> :is(.editorial-row, .editorial-section):has(+ .content-column + .editorial-row) {
-			@apply border-b border-mid-dark-greeny;
+			@apply border-b border-hairline;
 		}
 
 		> :is(.editorial-row, .editorial-section) + .content-column:has(+ .editorial-row) {
@@ -108,7 +112,7 @@
 		}
 
 		.editorial-row {
-			@apply grid gap-y-5 border-t border-mid-dark-greeny pt-10 pb-12 sm:pt-14 sm:pb-16;
+			@apply grid gap-y-5 border-t border-hairline pt-10 pb-12 sm:pt-14 sm:pb-16;
 
 			> :is(h2, h3, h4) {
 				@apply m-0 text-[1.375rem] sm:text-[1.625rem] leading-[1.25] font-semibold tracking-[-0.02em] text-off-white;
@@ -136,7 +140,7 @@
 		}
 
 		.editorial-section {
-			@apply border-t border-mid-dark-greeny pt-10 pb-12 sm:pt-14 sm:pb-16;
+			@apply border-t border-hairline pt-10 pb-12 sm:pt-14 sm:pb-16;
 
 			> :is(h2, h3, h4) {
 				@apply mt-0 mb-6 text-[1.625rem] sm:text-[2.125rem] leading-[1.2] font-semibold tracking-[-0.02em] text-off-white;
@@ -187,13 +191,13 @@
 
 		/* editorial pull quote in Instrument Serif, sage, between hairlines; right padding keeps 3-line desktop measure while border stays full-width */
 		> .tagline-reveal {
-			@apply my-0 border-t border-mid-dark-greeny py-14 sm:py-20 lg:pr-[16rem];
+			@apply my-0 border-t border-hairline py-14 sm:py-20 lg:pr-[16rem];
 			@apply font-serif text-[2.25rem] sm:text-[3rem] lg:text-[4rem] leading-[1.08] font-normal tracking-[-0.02em] text-sage text-left;
 			text-wrap: wrap;
 		}
 
 		> .tagline-reveal:not(:has(+ .editorial-row, + .editorial-section)) {
-			@apply border-b border-mid-dark-greeny;
+			@apply border-b border-hairline;
 		}
 
 		/* motion.js mutes each word until it scrolls into view */
@@ -215,13 +219,13 @@
 			@apply my-8 max-w-xs;
 
 			img {
-				@apply w-full h-auto;
+				@apply w-full h-auto rounded-[4px];
 			}
 		}
 
 		a:focus-visible,
 		.anchor-link:focus {
-			@apply opacity-100 outline-2 outline-current outline-offset-4;
+			@apply opacity-100 outline-2 outline-yellow outline-offset-4;
 		}
 	}
 
