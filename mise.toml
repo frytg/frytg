@@ -10,9 +10,9 @@ bun = "1.4.5"
 just = "1.59.0"
 sops = "3.13.3"
 # S3 sync to Bunny Storage (`just deploy`)
-rclone = "1.76.0"
+rclone = "1.76.1"
 # git hooks: https://hk.jdx.dev
-hk = "2.16.0"
+hk = "2.17.0"
 pkl = "0.33.1"
 # secret scan in the pre-commit hook
 gitleaks = "8.30.1"
