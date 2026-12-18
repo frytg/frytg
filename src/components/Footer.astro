@@ -24,7 +24,10 @@ const mailto = `mailto:${site.author.email}?subject=Project%20inquiry%20%E2%80%9
 	>
 		<div>
 			<p id="footer-availability" class="footer-copy text-base sm:text-lg font-semibold leading-snug text-off-white">
-				<span class="signal-mark" data-signal aria-hidden="true">#+.........</span>{site.availability}
+				<span class="signal-mark" data-signal aria-hidden="true">
+					#+.........
+				</span>
+				{site.availability}
 			</p>
 			<p class="footer-copy mt-2 max-w-[560px] text-base leading-[1.55] text-fake-grey">
 				DevOps, EU cloud migrations, broadcast/audio backends &amp; responsible AI — remote across DE/AT/CH/EU, based
@@ -66,28 +69,24 @@ const mailto = `mailto:${site.author.email}?subject=Project%20inquiry%20%E2%80%9
 		<nav aria-label="Footer">
 			<p class="footer-heading">Explore</p>
 			<ul class="footer-list footer-list--stack mt-3">
-				{
-					explore.map((item) => (
-						<li>
-							<a href={item.href}>{item.name}</a>
-						</li>
-					))
-				}
+				{explore.map((item) => (
+					<li>
+						<a href={item.href}>{item.name}</a>
+					</li>
+				))}
 			</ul>
 		</nav>
 
 		<nav aria-label="Social profiles">
 			<p class="footer-heading">Connect</p>
 			<ul class="footer-list footer-list--stack mt-3">
-				{
-					primarySocial.map((item) => (
-						<li>
-							<a href={item.url} target="_blank" rel="me noopener noreferrer">
-								{item.name}
-							</a>
-						</li>
-					))
-				}
+				{primarySocial.map((item) => (
+					<li>
+						<a href={item.url} target="_blank" rel="me noopener noreferrer">
+							{item.name}
+						</a>
+					</li>
+				))}
 				<li>
 					<a href="/blog/index.xml">RSS feed</a>
 				</li>
@@ -98,7 +97,9 @@ const mailto = `mailto:${site.author.email}?subject=Project%20inquiry%20%E2%80%9
 	<div class="mt-10 sm:mt-12 border-t border-hairline pt-6">
 		<div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
 			<div class="flex flex-wrap items-center gap-x-6 gap-y-2">
-				<p class="footer-copy text-[13px] text-fake-grey">© {year} {site.author.name}</p>
+				<p class="footer-copy text-[13px] text-fake-grey">
+					© {year} {site.author.name}
+				</p>
 				<ul class="footer-list shrink-0">
 					<li class="!text-[13px] !leading-normal">
 						<a href="/legal/">Impressum &amp; Datenschutz</a>
@@ -107,12 +108,24 @@ const mailto = `mailto:${site.author.email}?subject=Project%20inquiry%20%E2%80%9
 			</div>
 			<p class="footer-copy text-[13px] text-fake-grey">
 				No cookies stored. Analytics by{' '}
-				<a href="https://usefathom.com/ref/DJCJEW" target="_blank" rel="noopener noreferrer">Fathom</a> and self-hosted{' '}
-				<a href="https://github.com/umami-software/umami" target="_blank" rel="noopener noreferrer">Umami</a>.
+				<a href="https://usefathom.com/ref/DJCJEW" target="_blank" rel="noopener noreferrer">
+					Fathom
+				</a>{' '}
+				and self-hosted{' '}
+				<a href="https://github.com/umami-software/umami" target="_blank" rel="noopener noreferrer">
+					Umami
+				</a>
+				.
 			</p>
 		</div>
 		<div class="mt-4 flex items-center justify-end gap-4">
-			<img class="h-6 w-auto opacity-80" src="/eu-flag-color.svg" alt="European Union" title="European Union" loading="lazy" />
+			<img
+				class="h-6 w-auto opacity-80"
+				src="/eu-flag-color.svg"
+				alt="European Union"
+				title="European Union"
+				loading="lazy"
+			/>
 			<img class="h-6 w-auto opacity-80" src={beOriginal} alt="Be Original" loading="lazy" />
 			<a href="/" title="FRYTG digital" class="inline-flex items-center">
 				<img class="h-5 w-auto opacity-70 transition-opacity hover:opacity-100" src={logo} alt="FRYTG digital" />

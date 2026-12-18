@@ -1,10 +1,10 @@
 ---
 import { Font } from 'astro:assets'
-import '../../assets/css/main.css'
-import { absoluteUrl, site } from '../site.ts'
 import Footer from '../components/Footer.astro'
 import Header from '../components/Header.astro'
 import { renderOgImage } from '../lib/responsive-images.ts'
+import { absoluteUrl, site } from '../site.ts'
+import '../../assets/css/main.css'
 
 type Props = {
 	title: string
@@ -43,7 +43,11 @@ const escapedDescription = description
 ---
 
 <!doctype html>
-<html class="bg-deep-green text-fake-grey font-sans selection:bg-greeny selection:text-off-white" lang={site.locale} dir="ltr">
+<html
+	class="bg-deep-green text-fake-grey font-sans selection:bg-greeny selection:text-off-white"
+	lang={site.locale}
+	dir="ltr"
+>
 	<head>
 		<title>{pageTitle}</title>
 		<meta charset="utf-8" />
@@ -56,9 +60,7 @@ const escapedDescription = description
 		<meta name="author" content={site.author.name} />
 		<meta name="msvalidate.01" content="C1816188C38BDCCB8E9E9CEEF79E5110" />
 		<meta name="fediverse:creator" content="@FRYTG@beoriginal.social" />
-		{rssHref && (
-			<link rel="alternate" type="application/rss+xml" href={absoluteUrl(rssHref)} title={site.title} />
-		)}
+		{rssHref && <link rel="alternate" type="application/rss+xml" href={absoluteUrl(rssHref)} title={site.title} />}
 		{atUri && <link rel="site.standard.document" href={atUri} />}
 		{noindex && <meta name="robots" content="noindex" />}
 		<link rel="apple-touch-icon" href="/favicon.png" />
@@ -92,9 +94,7 @@ const escapedDescription = description
 		<meta property="og:type" content={ogType} />
 		<meta property="og:title" content={twitterTitle} />
 		<meta property="og:site_name" content={site.title} />
-		{jsonLd && (
-			<script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
-		)}
+		{jsonLd && <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />}
 		{import.meta.env.PROD && (
 			<script is:inline src="https://cdn.usefathom.com/script.js" data-site={site.fathomSite} defer></script>
 		)}
@@ -103,11 +103,15 @@ const escapedDescription = description
 		)}
 	</head>
 	<body>
-		<header class="site-header"><Header /></header>
+		<header class="site-header">
+			<Header />
+		</header>
 		<main>
 			<slot />
 		</main>
-		<footer class="site-footer"><Footer /></footer>
+		<footer class="site-footer">
+			<Footer />
+		</footer>
 		<script src="../../assets/js/main.js"></script>
 		<script src="../../assets/js/motion.js"></script>
 	</body>

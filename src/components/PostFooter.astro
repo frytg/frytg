@@ -12,14 +12,12 @@ const { atUri, disclaimer, tags } = Astro.props
 ---
 
 <aside class="blog-post-footer">
-	{
-		disclaimer && (
-			<div class="blog-post-footer-section">
-				<h5 class="!text-sm !font-medium !text-sage uppercase tracking-wider !mt-0 !mb-2">Disclaimer</h5>
-				<p class="text-meta mt-0 mb-0">{disclaimer}</p>
-			</div>
-		)
-	}
+	{disclaimer && (
+		<div class="blog-post-footer-section">
+			<h5 class="!text-sm !font-medium !text-sage uppercase tracking-wider !mt-0 !mb-2">Disclaimer</h5>
+			<p class="text-meta mt-0 mb-0">{disclaimer}</p>
+		</div>
+	)}
 
 	<div class="blog-post-footer-section">
 		<h5 class="!text-sm !font-medium !text-sage uppercase tracking-wider !mt-0 !mb-2">Connect</h5>
@@ -28,24 +26,22 @@ const { atUri, disclaimer, tags } = Astro.props
 		</p>
 	</div>
 
-	{
-		atUri && (
-			<div class="blog-post-footer-section">
-				<h5 class="!text-sm !font-medium !text-sage uppercase tracking-wider !mt-0 !mb-2">AT Protocol</h5>
-				<p class="text-meta mt-0 mb-0">
-					Inspect on{' '}
-					<a href={`https://pdsls.dev/${atUri}`} target="_blank" rel="noopener noreferrer">
-						pdsls.dev
-					</a>{' '}
-					or{' '}
-					<a href={`https://atproto.at/uri/${atUri}`} target="_blank" rel="noopener noreferrer">
-						taproot
-					</a>
-					.
-				</p>
-			</div>
-		)
-	}
+	{atUri && (
+		<div class="blog-post-footer-section">
+			<h5 class="!text-sm !font-medium !text-sage uppercase tracking-wider !mt-0 !mb-2">AT Protocol</h5>
+			<p class="text-meta mt-0 mb-0">
+				Inspect on{' '}
+				<a href={`https://pdsls.dev/${atUri}`} target="_blank" rel="noopener noreferrer">
+					pdsls.dev
+				</a>{' '}
+				or{' '}
+				<a href={`https://atproto.at/uri/${atUri}`} target="_blank" rel="noopener noreferrer">
+					taproot
+				</a>
+				.
+			</p>
+		</div>
+	)}
 
 	<div class="blog-post-footer-section">
 		<h5 class="!text-sm !font-medium !text-sage uppercase tracking-wider !mt-0 !mb-2">License</h5>
@@ -58,18 +54,17 @@ const { atUri, disclaimer, tags } = Astro.props
 				rel="license noopener noreferrer"
 			>
 				CC BY-SA 4.0
-			</a>.
+			</a>
+			.
 		</p>
 	</div>
 
-	{
-		tags.length > 0 && (
-			<div class="blog-post-footer-section">
-				<h5 class="!text-sm !font-medium !text-sage uppercase tracking-wider !mt-0 !mb-2">Tags</h5>
-				<p class="text-meta mt-0 mb-0">
-					<MetaLinks items={tags.map((tag) => ({ href: `/tags/${urlize(tag)}/`, label: tag.toLowerCase() }))} />
-				</p>
-			</div>
-		)
-	}
+	{tags.length > 0 && (
+		<div class="blog-post-footer-section">
+			<h5 class="!text-sm !font-medium !text-sage uppercase tracking-wider !mt-0 !mb-2">Tags</h5>
+			<p class="text-meta mt-0 mb-0">
+				<MetaLinks items={tags.map((tag) => ({ href: `/tags/${urlize(tag)}/`, label: tag.toLowerCase() }))} />
+			</p>
+		</div>
+	)}
 </aside>

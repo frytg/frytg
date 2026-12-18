@@ -1,9 +1,9 @@
 ---
 import { getCollection, render } from 'astro:content'
 import PostFooter from '../../components/PostFooter.astro'
+import Base from '../../layouts/Base.astro'
 import { formatDateHuman, formatDateIso } from '../../lib/dates.ts'
 import { absoluteOgImageUrl, blogPostingJsonLd, countWords } from '../../lib/json-ld.ts'
-import Base from '../../layouts/Base.astro'
 import { absoluteUrl, blogPermalink, site } from '../../site.ts'
 
 export const getStaticPaths = async () => {

@@ -34,19 +34,17 @@ const permalink = '/blog/'
 		<p class="text-meta">
 			Subscribe via <a href="/blog/index.xml">RSS feed</a>.
 		</p>
-		{
-			categories.length > 0 && (
-				<p class="text-meta">
-					Categories:{' '}
-					<MetaLinks
-						items={categories.map((name) => ({
-							href: `/categories/${urlize(name)}/`,
-							label: name.toLowerCase(),
-						}))}
-					/>
-				</p>
-			)
-		}
+		{categories.length > 0 && (
+			<p class="text-meta">
+				Categories:{' '}
+				<MetaLinks
+					items={categories.map((name) => ({
+						href: `/categories/${urlize(name)}/`,
+						label: name.toLowerCase(),
+					}))}
+				/>
+			</p>
+		)}
 		<PostList posts={posts} />
 	</div>
 </Base>

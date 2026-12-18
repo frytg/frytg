@@ -20,22 +20,22 @@ const isActive = (href: string): boolean => {
 
 <nav class="content-column-wide site-nav" aria-label="Main">
 	<div class="site-nav__bar">
-		<a href="/" class="nav-brand">Daniel Freytag</a>
+		<a href="/" class="nav-brand">
+			Daniel Freytag
+		</a>
 		<div class="nav-scroll" data-nav-scroll>
 			<ul class="nav-list">
-				{
-					site.menus.main.map((item) => (
-						<li>
-							<a
-								href={item.href}
-								class:list={['nav-link', { 'nav-link--active': isActive(item.href) }]}
-								aria-current={isActive(item.href) ? 'page' : undefined}
-							>
-								{item.name}
-							</a>
-						</li>
-					))
-				}
+				{site.menus.main.map((item) => (
+					<li>
+						<a
+							href={item.href}
+							class:list={['nav-link', { 'nav-link--active': isActive(item.href) }]}
+							aria-current={isActive(item.href) ? 'page' : undefined}
+						>
+							{item.name}
+						</a>
+					</li>
+				))}
 			</ul>
 		</div>
 	</div>

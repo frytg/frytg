@@ -11,11 +11,9 @@ type Props = {
 const { items } = Astro.props
 ---
 
-{
-	items.map((item, index) => (
-		<>
-			{index > 0 && ' '}
-			<a href={item.href}>{item.label}</a>
-		</>
-	))
-}
+{items.map((item, index) => (
+	<>
+		{index > 0 && ' '}
+		<a href={item.href}>{item.label}</a>
+	</>
+))}
