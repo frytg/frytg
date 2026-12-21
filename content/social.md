@@ -27,6 +27,8 @@ At the same time, federated social networks (Fediverse) like Mastodon and Bluesk
 
 📹 **YouTube**: [`@FRYTG`](https://www.youtube.com/@FRYTG) - little videos and shorts
 
+🦋 **Bluesky**: [`@frytg.digital`](https://bsky.app/profile/frytg.digital) - good and growing; fairly good twitter replacement
+
 💼 **LinkedIn**: [`frytg`](https://www.linkedin.com/in/frytg/) - professional profile and work history
 
 🐑 **Tangled**: [`frytg.digital`](https://tangled.org/frytg.digital) - git hosting for my projects, built on AT Protocol
@@ -40,8 +42,6 @@ At the same time, federated social networks (Fediverse) like Mastodon and Bluesk
 Less active, but still available:
 
 💬 **Threads**: [`@dan.frytg`](https://www.threads.net/@dan.frytg/) - quite similar to Instagram, but with a bit more focus on text
-
-🦋 **Bluesky**: [`@frytg.digital`](https://bsky.app/profile/frytg.digital) - good and growing; fairly good twitter replacement
 
 🐥 **Twitter (X)**: [`@FRYTG`](https://x.com/FRYTG) - not really active anymore, but still available
 
