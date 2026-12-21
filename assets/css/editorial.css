@@ -59,10 +59,10 @@
 		}
 
 		.editorial-path {
-			@apply mt-0 mb-4 font-mono text-base text-sage;
+			@apply mt-0 mb-4 font-mono text-base text-muted;
 
 			code {
-				@apply bg-transparent border-0 p-0 text-sage;
+				@apply bg-transparent border-0 p-0 text-muted;
 			}
 		}
 
@@ -189,10 +189,10 @@
 			@apply mt-8 mb-2 text-xl sm:text-2xl leading-snug tracking-[-0.02em] text-off-white;
 		}
 
-		/* editorial pull quote in Instrument Serif, sage, between hairlines; right padding keeps 3-line desktop measure while border stays full-width */
+		/* editorial pull quote in Instrument Serif italic, sage, between hairlines; right padding keeps 3-line desktop measure while border stays full-width */
 		> .tagline-reveal {
 			@apply my-0 border-t border-hairline py-14 sm:py-20 lg:pr-[16rem];
-			@apply font-serif text-[2.25rem] sm:text-[3rem] lg:text-[4rem] leading-[1.08] font-normal tracking-[-0.02em] text-sage text-left;
+			@apply font-serif italic text-[2.25rem] sm:text-[3rem] lg:text-[4rem] leading-[1.08] font-normal tracking-[-0.02em] text-sage text-left;
 			text-wrap: wrap;
 		}
 
@@ -225,7 +225,7 @@
 
 		a:focus-visible,
 		.anchor-link:focus {
-			@apply opacity-100 outline-2 outline-yellow outline-offset-4;
+			@apply opacity-100 outline-1 outline-yellow outline-offset-4;
 		}
 	}
 

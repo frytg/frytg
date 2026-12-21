@@ -15,6 +15,7 @@
 	--color-sage: #8a9c81;
 	--color-muted: #9fa99b;
 	--color-fake-grey: #d7e2cc;
+	--color-off-off-white: #ddd9c0;
 	--color-off-white: #ecebe3;
 	--color-yellow: #ffff11;
 	--color-orangey: #f09139;
@@ -25,7 +26,7 @@
 	--color-hairline-control: rgba(215, 226, 204, 0.14);
 
 	/* font families */
-	--font-sans: var(--font-inter);
+	--font-sans: var(--font-geist);
 	--font-serif: var(--font-instrument-serif);
 	--font-mono: var(--font-geist-mono);
 
@@ -70,21 +71,21 @@
 }
 
 @utility text-meta {
-	@apply text-sm text-sage not-italic;
+	@apply text-sm text-muted not-italic;
 }
 
 @layer base {
-	/* Shiki css-variables theme: 4-step Deep Sage tonal hierarchy without accent fills */
+	/* Shiki css-variables theme: Deep Sage tonal hierarchy without accent fills */
 	:root {
 		--astro-code-foreground: var(--color-fake-grey);
 		--astro-code-background: var(--color-dark-greeny);
-		--astro-code-token-constant: var(--color-off-white);
+		--astro-code-token-constant: var(--color-off-off-white);
 		--astro-code-token-string: var(--color-fake-grey);
 		--astro-code-token-comment: var(--color-sage);
 		--astro-code-token-keyword: var(--color-off-white);
 		--astro-code-token-parameter: var(--color-fake-grey);
 		--astro-code-token-function: var(--color-off-white);
-		--astro-code-token-string-expression: var(--color-fake-grey);
+		--astro-code-token-string-expression: var(--color-off-off-white);
 		--astro-code-token-punctuation: var(--color-muted);
 		--astro-code-token-link: var(--color-off-white);
 	}
@@ -103,7 +104,7 @@
 	}
 
 	a:focus-visible {
-		@apply outline-2 outline-yellow outline-offset-4;
+		@apply outline-1 outline-yellow outline-offset-4;
 	}
 
 	main picture img {
@@ -195,20 +196,24 @@
 			}
 
 			&:has(code) {
-				@apply text-off-white underline decoration-off-white/60 decoration-1 underline-offset-[3px];
-				@apply transition-[text-decoration-thickness] duration-150;
+				@apply text-off-white underline decoration-off-white/45 decoration-1 underline-offset-[6px];
+				@apply transition-[text-decoration-thickness,text-decoration-color] duration-150;
 				@apply hover:decoration-off-white hover:decoration-2 focus-visible:decoration-off-white focus-visible:decoration-2;
 
 				&:hover code,
 				&:focus-visible code {
-					@apply border-off-white;
+					@apply bg-edge border-greeny text-off-white;
 				}
 			}
 		}
 
 		strong a:has(code) {
-			@apply underline decoration-off-white decoration-1 underline-offset-[3px];
-			@apply hover:decoration-2 focus-visible:decoration-2;
+			@apply underline decoration-off-white/70 decoration-1 underline-offset-[6px];
+			@apply hover:decoration-off-white hover:decoration-2 focus-visible:decoration-off-white focus-visible:decoration-2;
+
+			code {
+				@apply font-medium;
+			}
 		}
 	}
 
@@ -245,20 +250,29 @@
 		/* align border flush with the prose column inside content-column */
 		@apply w-[calc(100%-2.5rem)] sm:w-[calc(100%-3rem)] max-w-[calc(48rem-3rem)] mx-auto my-6;
 		/* keep lines intact and scroll sideways instead of wrapping */
-		@apply whitespace-pre overflow-x-auto px-4 py-3.5;
+		@apply whitespace-pre overflow-x-auto p-0;
 		@apply bg-dark-greeny rounded-[8px] border border-hairline;
-		@apply font-mono text-sm leading-[1.65] text-fake-grey;
+		@apply font-mono text-sm leading-[1.7] text-fake-grey;
 		tab-size: 2;
 		scrollbar-color: var(--color-edge) transparent;
 		scrollbar-width: thin;
 
 		&:focus-visible {
-			@apply outline-2 outline-yellow outline-offset-2;
+			@apply outline-1 outline-yellow outline-offset-2;
 		}
 
 		code {
-			@apply block min-w-max bg-transparent border-0 p-0 rounded-none;
-			@apply font-mono text-sm leading-[1.65] tracking-normal;
+			@apply block min-w-max bg-transparent border-0 px-4 py-4 rounded-none;
+			@apply font-mono text-sm leading-[1.7] tracking-normal;
+		}
+
+		span[style*='--astro-code-token-comment'] {
+			@apply italic;
+		}
+
+		span[style*='--astro-code-token-keyword'],
+		span[style*='--astro-code-token-function'] {
+			@apply font-medium;
 		}
 	}
 
@@ -268,8 +282,7 @@
 		@apply bg-dark-greeny rounded-[8px] border border-hairline overflow-hidden;
 
 		pre {
-			@apply !m-0 !w-full !max-w-none !border-0 !rounded-none !bg-transparent;
-			@apply px-4 py-3.5;
+			@apply !m-0 !w-full !max-w-none !border-0 !rounded-none !bg-transparent !p-0;
 
 			&:focus-visible {
 				@apply -outline-offset-2;
@@ -279,19 +292,19 @@
 
 	.code-block__bar {
 		@apply flex items-center justify-between gap-3 px-4 py-2;
-		@apply border-b border-hairline-subtle;
+		@apply bg-void/45 border-b border-hairline;
 	}
 
 	.code-block__lang {
-		@apply font-mono text-xs font-normal lowercase tracking-normal text-muted select-none;
+		@apply font-mono text-xs font-normal lowercase tracking-[0.02em] text-muted select-none;
 	}
 
 	.code-copy {
-		@apply ml-auto px-2 py-0.5 font-mono text-xs font-medium lowercase cursor-pointer rounded-[6px];
+		@apply ml-auto px-2.5 py-0.5 font-mono text-xs font-medium lowercase cursor-pointer rounded-[6px];
 		@apply bg-mid-dark-greeny text-muted border border-hairline-control;
 		@apply transition-colors duration-150;
-		@apply hover:text-off-white hover:border-greeny;
-		@apply focus-visible:text-off-white focus-visible:outline-2 focus-visible:outline-yellow focus-visible:outline-offset-2;
+		@apply hover:bg-edge hover:text-off-white hover:border-greeny;
+		@apply focus-visible:text-off-white focus-visible:outline-1 focus-visible:outline-yellow focus-visible:outline-offset-2;
 
 		&[data-state='copied'] {
 			@apply text-yellow border-yellow;
@@ -330,11 +343,15 @@
 	}
 
 	code:not(pre code) {
-		@apply font-mono text-[0.875em] font-normal tracking-normal text-off-white;
-		@apply bg-dark-greeny border border-hairline rounded-[4px] px-[0.375em] py-[0.125em];
+		@apply font-mono text-[0.84em] font-normal tracking-[-0.01em] text-off-white;
+		@apply bg-mid-dark-greeny border border-hairline-subtle rounded-[4px] px-[0.4em] py-[0.1em];
 		@apply break-words transition-colors duration-150;
 		box-decoration-break: clone;
 		-webkit-box-decoration-break: clone;
+	}
+
+	:is(h1, h2, h3, h4, h5, h6) code:not(pre code) {
+		@apply font-medium text-[0.88em];
 	}
 
 	.container-custom {
@@ -416,7 +433,11 @@
 	}
 
 	.blog-list-item {
-		@apply py-8;
+		@apply py-6;
+	}
+
+	.blog-list-item + .blog-list-item {
+		@apply border-t border-hairline-subtle;
 	}
 
 	.blog-post-footer {
@@ -436,7 +457,7 @@
 	}
 
 	.anchor-link {
-		@apply opacity-0 transition-opacity duration-200 text-sage no-underline;
+		@apply opacity-0 transition-opacity duration-200 text-dim no-underline;
 
 		&::after {
 			content: '#';

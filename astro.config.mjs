@@ -34,17 +34,18 @@ const fontsourceVariants = (pkg, slug, fileToken, weight, styles) => {
 
 // Self-hosted fonts from pinned Fontsource packages, one @font-face per subset and style.
 // The npm font provider can't read local files in this Astro version, so the local provider points at each package.
-const INTER_VARIANTS = fontsourceVariants('@fontsource-variable/inter', 'inter', 'opsz', '100 900', [
+const GEIST_VARIANTS = fontsourceVariants('@fontsource-variable/geist', 'geist', 'wght', '100 900', [
 	'normal',
 	'italic',
 ])
 const INSTRUMENT_SERIF_VARIANTS = fontsourceVariants('@fontsource/instrument-serif', 'instrument-serif', '400', '400', [
 	'normal',
-])
-const GEIST_MONO_VARIANTS = fontsourceVariants('@fontsource/geist-mono', 'geist-mono', '400', '400', [
-	'normal',
 	'italic',
 ])
+const GEIST_MONO_VARIANTS = [
+	...fontsourceVariants('@fontsource/geist-mono', 'geist-mono', '400', '400', ['normal', 'italic']),
+	...fontsourceVariants('@fontsource/geist-mono', 'geist-mono', '500', '500', ['normal']),
+]
 
 export default defineConfig({
 	site: 'https://www.frytg.digital',
@@ -56,9 +57,9 @@ export default defineConfig({
 	fonts: [
 		{
 			provider: fontProviders.local(),
-			name: 'Inter',
-			cssVariable: '--font-inter',
-			options: { variants: INTER_VARIANTS },
+			name: 'Geist',
+			cssVariable: '--font-geist',
+			options: { variants: GEIST_VARIANTS },
 		},
 		{
 			provider: fontProviders.local(),

@@ -10,16 +10,22 @@ type Props = {
 const { posts } = Astro.props
 ---
 
-{posts.map((post) => (
-	<article class="blog-list-item">
-		<h2 class="!text-2xl sm:!text-3xl !mt-0 !mb-2">
-			<a class="no-underline hover:underline decoration-2 underline-offset-[4px]" href={blogPermalink(post.id)}>
-				{post.data.title}
-			</a>
-		</h2>
-		<p class="text-meta my-0">
-			<time datetime={formatDateIso(post.data.date)}>{formatDateHuman(post.data.date)}</time>
-		</p>
-		<p class="mt-3 mb-0 text-fake-grey">{post.data.summary ?? post.data.seo_description}</p>
-	</article>
-))}
+<div class="content-column mt-6">
+	{posts.map((post) => (
+		<article class="blog-list-item">
+			<div class="sm:flex sm:items-baseline sm:justify-between sm:gap-6">
+				<h2 class="!mx-0 !max-w-none !px-0 !text-xl sm:!text-2xl !mt-0 !mb-1 sm:!mb-0">
+					<a class="no-underline hover:underline decoration-2 underline-offset-[4px]" href={blogPermalink(post.id)}>
+						{post.data.title}
+					</a>
+				</h2>
+				<time class="shrink-0 font-mono text-sm text-dim tabular-nums" datetime={formatDateIso(post.data.date)}>
+					{formatDateHuman(post.data.date)}
+				</time>
+			</div>
+			<p class="!mx-0 !max-w-none !px-0 mt-2 mb-0 text-base text-muted">
+				{post.data.summary ?? post.data.seo_description}
+			</p>
+		</article>
+	))}
+</div>

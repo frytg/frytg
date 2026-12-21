@@ -49,7 +49,9 @@ const highlightClass = post.data.highlight_bold ? ' container-bold' : ''
 	<div class={`container container-custom${highlightClass}`}>
 		<h1 itemprop="headline">{post.data.title}</h1>
 		<p class="text-meta">
-			<time datetime={publishedTime}>{formatDateHuman(post.data.date)}</time>
+			<time class="font-mono text-dim" datetime={publishedTime}>
+				{formatDateHuman(post.data.date)}
+			</time>
 		</p>
 		<Content />
 		<PostFooter atUri={post.data.atUri} disclaimer={post.data.disclaimer} tags={post.data.tags} />

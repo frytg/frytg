@@ -7,7 +7,7 @@
         "@astrojs/markdown-remark": "7.4.0",
         "@astrojs/rss": "4.0.20",
         "@atproto/api": "0.34.0",
-        "@fontsource-variable/inter": "5.3.2",
+        "@fontsource-variable/geist": "5.3.1",
         "@fontsource/geist-mono": "5.3.1",
         "@fontsource/instrument-serif": "5.3.1",
         "@tailwindcss/vite": "4.3.5",
@@ -156,7 +156,7 @@
 
     "@emnapi/wasi-threads": ["@emnapi/wasi-threads@2.2.0", "https://registry.vlt.io/upstream/npm/@emnapi/wasi-threads/-/wasi-threads-2.2.0.tgz", { "dependencies": { "tslib": "^2.4.0" } }, "sha512-JP7OYH38Q7+pyTAe14raZHLQIK7BDKbdwji+Xi3pcd/6QkJYQH3SX4wu6EplGrGJWRepoNzedfm0G3B9Z4e9Rw=="],
 
-    "@fontsource-variable/inter": ["@fontsource-variable/inter@5.3.2", "https://registry.vlt.io/upstream/npm/@fontsource-variable/inter/-/inter-5.3.2.tgz", {}, "sha512-uCZvVMkXSHx/ZIfx4ahVFFH1iyI+Lm2utPI5X12NXXfoAjWBm50tC6N9clm5vBrAl0Fm0sa5Vrnr1qYGcEs67A=="],
+    "@fontsource-variable/geist": ["@fontsource-variable/geist@5.3.1", "https://registry.vlt.io/upstream/npm/@fontsource-variable/geist/-/geist-5.3.1.tgz", {}, "sha512-s87HOQJ5W0CjbcUleorSPFCZHs/P8i/a3Pl/OWU6U0LAKJAY01HuwVe2JRshu0agZCQnuf8SYDZDp0RuBWN38w=="],
 
     "@fontsource/geist-mono": ["@fontsource/geist-mono@5.3.1", "https://registry.vlt.io/upstream/npm/@fontsource/geist-mono/-/geist-mono-5.3.1.tgz", {}, "sha512-Zln23k+Zpo++dJfjTYZ0rJ9fBmWoNBP2b2F60kkeViwTzx1J0EmpEvSMpP4IBrpxJvNTnp3AVCCjgZA4hffS5g=="],
 
