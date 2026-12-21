@@ -4,17 +4,19 @@
 
 import { spawn } from 'node:child_process'
 import { mkdir, readFile, stat } from 'node:fs/promises'
-import { basename, dirname, join } from 'node:path'
+import { basename, dirname, join, resolve as resolvePath } from 'node:path'
 import process from 'node:process'
 import { text } from 'node:stream/consumers'
+import { fileURLToPath } from 'node:url'
 import { glob } from 'glob'
 import { parse as parseYaml } from 'yaml'
 
 const ROOT = join(import.meta.dirname, '..')
 const CONFIG_PATH = join(ROOT, 'sequoia.json')
 const ATPROTO_IMAGES_SUBDIR = 'atproto'
-/** Matches sequoia-cli COVER_IMAGE_MAX_SIZE */
-const MAX_COVER_IMAGE_BYTES = 1024 * 1024 - 1
+// ATProto site.standard.document coverImage lexicon maxSize is 1,000,000 bytes (decimal 1 MB),
+// stricter than sequoia-cli's 1 MiB client check.
+export const MAX_COVER_IMAGE_BYTES = 1_000_000
 
 type SequoiaConfig = {
 	contentDir: string
@@ -72,10 +74,9 @@ function atprotoOutputPath(sourcePath: string, imagesDir: string): string {
 async function compressToLimit(source: string, destination: string): Promise<void> {
 	await mkdir(dirname(destination), { recursive: true })
 
-	for (const quality of [85, 80, 75, 70]) {
+	for (const quality of [85, 80, 75, 70, 65, 60]) {
 		const proc = spawn('magick', [source, '-resize', '2560x>', '-strip', '-quality', String(quality), destination], {
-			stdout: 'ignore',
-			stderr: 'pipe',
+			stdio: ['ignore', 'ignore', 'pipe'],
 		})
 		const [stderr, exitCode] = await Promise.all([
 			proc.stderr ? text(proc.stderr) : Promise.resolve(''),
@@ -135,7 +136,7 @@ async function main(): Promise<void> {
 		const destination = atprotoOutputPath(resolved, imagesDir)
 		const destStat = await stat(destination).catch(() => undefined)
 		const sourceStat = await stat(resolved)
-		if (destStat && destStat.mtimeMs >= sourceStat.mtimeMs && destStat.size <= MAX_COVER_IMAGE_BYTES) {
+		if (isCoverUpToDate(destStat, sourceStat.mtimeMs)) {
 			console.log(`Up to date ${basename(destination)}`)
 			continue
 		}
@@ -151,7 +152,23 @@ async function main(): Promise<void> {
 	}
 }
 
-main().catch((error: unknown) => {
-	console.error(error)
-	process.exit(1)
-})
+/**
+ * Check whether an existing compressed cover is newer than its source and within the ATProto blob limit.
+ * @param destStat Stat info for the destination cover, or undefined when missing.
+ * @param sourceMtimeMs Source image modification timestamp in milliseconds.
+ * @returns True when the destination can be reused without recompression.
+ */
+export const isCoverUpToDate = (
+	destStat: { mtimeMs: number; size: number } | undefined,
+	sourceMtimeMs: number
+): boolean => Boolean(destStat && destStat.mtimeMs >= sourceMtimeMs && destStat.size <= MAX_COVER_IMAGE_BYTES)
+
+const isDirectRun =
+	typeof process.argv[1] === 'string' && resolvePath(process.argv[1]) === fileURLToPath(import.meta.url)
+
+if (isDirectRun) {
+	main().catch((error: unknown) => {
+		console.error(error)
+		process.exit(1)
+	})
+}
