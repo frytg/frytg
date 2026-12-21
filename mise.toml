@@ -4,7 +4,7 @@ lockfile = true
 
 [tools]
 # runtime for the Astro build and .scripts/*.ts
-node = "26.15.0"
+node = "26.15.1"
 # package manager and bin runner
 bun = "1.4.5"
 just = "1.59.0"
@@ -13,6 +13,6 @@ sops = "3.13.3"
 rclone = "1.76.1"
 # git hooks: https://hk.jdx.dev
 hk = "2.17.0"
-pkl = "0.33.1"
-# secret scan in the pre-commit hook
-gitleaks = "8.30.1"
+pkl = "0.33.2"
+# secret scan in the pre-commit hook (v2 or later: the hook needs `stdin --git-diff`)
+betterleaks = "2.0.3"
