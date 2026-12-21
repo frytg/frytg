@@ -5,7 +5,7 @@ is the package manager and bin runner; tools are pinned in `mise.toml`.
 
 ## Dev environment
 
-Task runner: [just](https://github.com/casey/just). All project commands live in the root `justfile` — run `just` to list them.
+Task runner: [just](https://github.com/casey/just). The root `justfile` imports topic files in `just/*.just` — run `just` to list all commands.
 
 - Install toolchain + deps: `just install` (mise + bun), then `just hooks-install` once per clone
 - ATProto cover prep needs `magick` from `brew install imagemagick` (not mise — see `WEB.md`)
@@ -15,7 +15,7 @@ Task runner: [just](https://github.com/casey/just). All project commands live in
 
 ## Project layout
 
-- `justfile` — task runner recipes (build, dev, lint, deploy); `just/encryption.just` holds the sops key recipes
+- `justfile` & `just/*.just` — task runner entry point and topic recipe files (`setup`, `local`, `dev`, `build`, `atproto`, `bunny`, `encryption`)
 - `hk.pkl` — git hooks (pre-commit format/lint/secret scan, commit-msg, pre-push)
 - `.tangled/workflows/` — CI (`lint.yml`, `test.yml`) and the GitHub mirror
 - `content/` — Markdown pages and blog posts

@@ -1,6 +1,6 @@
 // Scan public/ for dev-server artifacts that must not reach production.
 // Fails if localhost, 127.0.0.1, or livereload references are found.
-// Run via `just verify-build` after `just build` and before `just deploy`.
+// Run via `just verify-build` after `just build` and before syncing to Bunny Storage (`just publish`).
 
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'

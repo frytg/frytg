@@ -46,11 +46,10 @@ just build
 
 ## Sync to Bunny Storage
 
-`just deploy` syncs `public/` to the S3-compatible Bunny storage zone with rclone. The remote (`bunny`) and bucket come from `.env.s3.sops.yaml`, so there's no local rclone config. Preview first, then sync:
+`just publish` runs the full release pipeline (ATProto publish, build, Bunny Storage sync, cache purge, and verification). The rclone remote (`bunny`) and bucket come from `.env.s3.sops.yaml`, so there's no local rclone config:
 
 ```bash
-just deploy --dry-run
-just deploy
+just publish
 just ls-s3
 ```
 
