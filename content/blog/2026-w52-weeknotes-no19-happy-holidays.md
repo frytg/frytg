@@ -11,6 +11,7 @@ tags:
   - weeknotes
   - ai
   - tech
+atUri: at://did:plc:jttpxcpdum6st5hh6dwf6f72/site.standard.document/3n57cxjkvq22o
 ---
 
 making the weeknotes actually weekly has been a fun failure of this year. i had a good streak and then dropped off here and there when life and work got in the way. 🫤
