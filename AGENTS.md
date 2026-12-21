@@ -11,7 +11,7 @@ Task runner: [just](https://github.com/casey/just). All project commands live in
 - ATProto cover prep needs `magick` from `brew install imagemagick` (not mise — see `WEB.md`)
 - Run locally: `just dev` (Astro server)
 - Production build: `just build`
-- Checks: `just lint`, `just format-check`, `just typecheck`, `just test` (all four: `just pre-push`)
+- Checks: `just lint`, `just format-check`, `just typecheck`, `just test`, `just test-node` (all: `just pre-push`)
 
 ## Project layout
 

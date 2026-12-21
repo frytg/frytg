@@ -1,5 +1,5 @@
 # Spindle docs: https://tangled.org/docs/spindles/
-# Run just typecheck and just test on pushes to main and on pull requests to main.
+# Run just typecheck, just test, and just test-node on pushes to main and on pull requests to main.
 # Tools come from mise.toml in locked mode; no secrets needed. Assign a spindle under repo Settings → Pipelines.
 # alpine because mise installs generic Linux (musl) binaries that do not start on NixOS.
 
@@ -16,10 +16,10 @@ clone:
   depth: 1
 
 environment:
-  MISE_VERSION: 'v2026.12.8'
-  MISE_SHA256: 'ae1f7752483862f46f6eb0ffa58d3bdec8d5af8da78d98b0df477466747cba2b'
+  MISE_VERSION: 'v2026.12.12'
+  MISE_SHA256: '7b130a79144013d061e64ad7fd18815a261ad94b78ee5ab42eb750a5d2160dce'
   MISE_LOCKED: '1'
-  MISE_DISABLE_TOOLS: 'sops,rclone,hk,pkl,gitleaks'
+  MISE_DISABLE_TOOLS: 'sops,rclone,hk,pkl,betterleaks'
   MISE_TRUSTED_CONFIG_PATHS: '/workspace/repo'
 
 steps:
@@ -47,3 +47,8 @@ steps:
       set -euo pipefail
       export PATH="$HOME/.local/bin:$PATH"
       mise exec -- just test
+  - name: 'Test (Node)'
+    command: |
+      set -euo pipefail
+      export PATH="$HOME/.local/bin:$PATH"
+      mise exec -- just test-node

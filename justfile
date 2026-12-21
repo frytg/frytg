@@ -73,14 +73,19 @@ typecheck:
 	ASTRO_TELEMETRY_DISABLED=1 bun x --no-install astro sync
 	bun check
 
-# verify editorial Markdown composition
+# run the tests in random order
 [group('LOCAL')]
-test:
-	node .scripts/verify-editorial.ts
+test *args:
+	bun test --randomize {{ args }}
 
-# run the checks CI runs (lint, format-check, typecheck, test)
+# run the tests under Node (production runtime)
 [group('LOCAL')]
-pre-push: lint format-check typecheck test
+test-node *args:
+	node --test {{ args }}
+
+# run the checks CI runs (lint, format-check, typecheck, test, test-node)
+[group('LOCAL')]
+pre-push: lint format-check typecheck test test-node
 
 # build the site for production
 [group('BUILD')]

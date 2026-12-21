@@ -104,7 +104,7 @@ Prefer the filename form for peer posts in the same section — it survives slug
   shared default. explicit `{.class}` markers still win over inference (e.g. `.cta-row`).
 - work-page wording and links stay in Markdown; layout markers don't change either.
 - run `just test`, `just lint`, and `just build`; the build also runs the editorial regression tests in
-  `.scripts/verify-editorial.ts`.
+  `src/plugins/rehype-editorial.test.ts`.
   use `just preview` to check narrow and desktop layouts locally.
 - design reference: [dotfiles design system](https://tangled.org/frytg.digital/dotfiles/blob/main/docs/DESIGN.md).
 
